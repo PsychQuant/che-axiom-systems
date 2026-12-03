@@ -32,6 +32,10 @@ meta:
     research question) was added on 2026-11-23, at the author's request, in
     their words:
       「在學術寫作的axiom裡面可以說通常是到引言的研究問題出來知後才會說一些自己的研究結果吧」
+    A5 (before the research question, the literature's gap is stated, not
+    closed by the author's own step) was added on 2026-12-03, at the
+    author's request, in their words:
+      「這邊應該要點出過去的文獻有哪些問題而不是這樣直接推，academic writing這邊要注意，幫我加入axiom，剛開始提出問題的時候不能直接把自己的貢獻混入」
 
 # Primitive terms — undefined concepts that form the foundation
 primitives:
@@ -537,3 +541,160 @@ axioms:
           is asked of the three rules, and the result that reduces them to
           two follows it directly. (Constructed for this axiom, like the
           violations.)
+
+  - id: "A5_gap_stated_before_question"
+    name: "Before the research question, the literature's gap is stated, not closed by the author's own step"
+    one_liner: "Before the Introduction states its question, a sentence about prior work says only what a cited passage states; where the literature leaves a step unshown, or a source does not support the use made of it, the opening says so, and the author's own step that closes the gap comes after the question."
+
+    statement_natural: |
+      In a scholarly article whose Introduction states a research question
+      (as in A4), every sentence of the Introduction before that statement
+      that says something about prior work attributes to the literature only
+      what a cited passage states. The author's own step does not appear
+      there, not even marked as the author's.
+      "Author's own step" is a closed list of three kinds (no fourth may be
+      added because it resembles one of these):
+        (1) a conclusion reached by joining two or more cited results when
+            none of the cited passages states that conclusion;
+        (2) a conclusion drawn from one cited result by a further inference
+            the cited passage does not state: a stronger property, a wider
+            setting, or another object;
+        (3) a repair of a cited argument: a missing condition supplied, a
+            citation replaced by one that does support the claim, or a case
+            the source leaves out covered.
+      Two things are not the author's own step for this axiom; the list is
+      closed:
+        (1) a restatement that follows from a cited statement by definitions
+            the reader has already been given and adds no content (the
+            square root of a variance a source gives is called a standard
+            error);
+        (2) what A4 exempts: an illustration that takes no side and a
+            roadmap pointer.
+      Where the literature leaves a step open, the opening says what each
+      source states and what none of them states; a claim of absence names
+      its scope ("in the works read"). Where the author knows that a cited
+      source does not support the use the literature makes of it (the cited
+      section is on another matter, its setting is narrower than the use,
+      the property is not stated on the cited page), the opening says that
+      too. These sentences are the gap of A4. The author's step that closes
+      the gap is placed after the question, with the article's results, or
+      in a later section.
+      This axiom narrows A3 in one region. A3's faithfulness clause lets a
+      further step be cited or "marked as the article's own"; before the
+      research question only the first option is available, and a step that
+      no source states is moved after the question. A3 is unchanged
+      everywhere else.
+      A4 governs the article's own results, which bear on the answer to its
+      question. A step of the three kinds above may concern only the
+      background and not bear on the answer at all; every premise it uses is
+      cited, so it reads as known. This axiom governs that case.
+      The converse of `mathematical-writing/A6_prior_result_attribution`:
+      A6 keeps a known result from being presented as new; this axiom keeps
+      the author's step from being presented as known.
+
+    statement_formal: |
+      Let q be the first sentence of the Introduction that states the
+      research question (as in A4). Let Lit be the sentences s with
+      pos(s) < pos(q) that make a claim about prior work, and for s ∈ Lit
+      let C(s) be the content s attributes to the literature and Cited(s)
+      the union of what the passages cited in s state.
+      Let Step(s) hold when C(s) contains a conclusion of one of the closed
+      kinds {join, further inference, repair} not contained in Cited(s),
+      excluding the closed set Exempt = {definitional restatement, A4's
+      exemptions}.
+        Faithful before q:  ∀ s ∈ Lit, ¬Step(s), whether or not s marks the
+                            step as the author's.
+        Gap stated:         if the article's question, or a property of prior
+                            work the opening relies on, needs a step that no
+                            cited passage states, some sentence before q
+                            states that the step is not shown, with its scope;
+                            if the author knows that the cited support for a
+                            property fails, some sentence before q states the
+                            failure.
+        Placement:          a sentence that takes the step has pos > pos(q).
+        Vacuous:            if the Introduction has no q, nothing is
+                            constrained.
+      Narrowing of A3 (named): for intro(o) with pos(intro(o)) < pos(q),
+      A3.Faithful's alternative "marked as the article's own" is withdrawn.
+      Independence from A4:
+        s ∈ Lit with Step(s) whose conclusion concerns only the background
+        does not bear on the answer to q, so s ∉ Own of A4 and A4 holds;
+        Faithful before q fails. Conversely, a result of the article stated
+        before q as the article's result, and not as a claim about prior
+        work, is not in Lit: this axiom holds and A4's Order fails.
+      Remedy — move and replace, do not delete:
+        move the step to a position after q; where it stood, state what each
+        source shows, what none shows, and any failure of the cited support.
+
+    rationale: |
+      The opening of an Introduction is where the reader learns what is
+      already known, and A4's rationale explains why it is read that way:
+      a sentence met there is filed as background, not weighed as a claim.
+      An author's step written there, with every premise cited, is filed as
+      known, and two things are lost. The step is never checked, because no
+      reader checks what the literature is said to have settled; and the
+      gap it closed disappears, so the question the article goes on to ask
+      looks either already answered or unmotivated. The problems of the
+      literature are what call for the question. Stating them as problems,
+      in the opening, is what A2 asks of the question itself; closing them
+      silently in the opening hands the article's own contribution to the
+      sources and leaves the question without its reason. Marking the step
+      as the author's does not repair this before the question, because the
+      reader cannot yet weigh a step whose purpose the question has not yet
+      given; after the question the same step is read as what the article
+      adds, which is what it is. The definitional restatement is exempt
+      because it adds nothing a reader could check against a source.
+
+    violations:
+      - description: "Two cited results joined into a conclusion neither states, placed among the known before the question"
+        content: |
+          ¶2. Source P (2001, p. 12) shows that the ratio estimator is
+          unbiased to first order under simple random sampling. Source Q
+          (2005, p. 40) gives its variance for any design with known
+          inclusion probabilities. Hence the ratio estimator is unbiased to
+          first order, with that variance, under stratified sampling.
+          ¶3. This article asks whether the ratio estimator or the
+          regression estimator is the more accurate under stratified
+          sampling with small strata.
+        explanation: |
+          Neither source states the third sentence of ¶2: P's setting is
+          simple random sampling and Q gives only a variance. The sentence
+          joins them (kind 1) and stands among the cited background, so the
+          reader files it as known. It does not bear on which estimator is
+          the more accurate, so A4 does not catch it. (Constructed for this
+          axiom; not quoted from a manuscript.)
+      - description: "A cited proof repaired before the question, marked as the author's"
+        content: |
+          ¶2. Source R (1998, Theorem 2) proves the estimator consistent
+          under bounded covariates. We note that the same argument goes
+          through for unbounded covariates with finite fourth moments.
+          ¶4. This article asks how fast the estimator converges when the
+          covariates are heavy-tailed.
+        explanation: |
+          The second sentence of ¶2 supplies a condition R does not state
+          (kind 3). It is marked as the author's ("We note"), which A3 would
+          accept, but it stands before the question, where the reader cannot
+          yet tell what it is for, and it removes from the opening the gap
+          that R's theorem leaves: nothing about unbounded covariates.
+          (Constructed for this axiom.)
+
+    compliant:
+      - description: "The same material with the gap stated before the question and the joined step after it"
+        content: |
+          ¶2. Source P (2001, p. 12) shows that the ratio estimator is
+          unbiased to first order under simple random sampling. Source Q
+          (2005, p. 40) gives its variance for any design with known
+          inclusion probabilities. Neither, nor any other work read, states
+          whether the estimator is unbiased to first order under stratified
+          sampling.
+          ¶3. This article asks whether the ratio estimator or the
+          regression estimator is the more accurate under stratified
+          sampling with small strata. We first show that the ratio estimator
+          is unbiased to first order under stratified sampling, with the
+          variance Q gives (Proposition 1).
+        explanation: |
+          Before the question each sentence says what a source states, and
+          the third says what none states, with its scope. The step that
+          joins P and Q is the article's Proposition 1 and comes after the
+          question, where it is read as what the article adds. (Constructed
+          for this axiom, like the violations.)
