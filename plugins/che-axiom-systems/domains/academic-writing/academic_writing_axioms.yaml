@@ -313,9 +313,10 @@ axioms:
       question, the faithfulness clause's alternative "marked as the
       article's own" is not available, and the same holds for the last
       sentence of the compliant example below when it stands there: a
-      further step is cited to a source that states it, or the sentence
-      says, with its scope, that the step is not shown, and the step comes
-      after the question. Attached sentences after the question are not
+      further step is either cited to a source that states it or not taken
+      there, and it comes after the question. Whether the attached
+      sentences also say that the step is not shown is A4's gap and is not
+      required by this note. Attached sentences after the question are not
       affected.
 
     statement_natural: |
@@ -568,9 +569,9 @@ axioms:
       resembles one of these); a sentence is classified by the first kind
       that applies:
         (a) a join: a conclusion reached by putting together two or more
-            cited results when no cited source states it;
-        (b) an extension: a conclusion drawn from one cited result that the
-            source does not state, such as a stronger property, a wider
+            cited results when no source cited for it states it;
+        (b) an extension: a conclusion drawn from one cited result that no
+            source cited for it states, such as a stronger property, a wider
             setting or another object;
         (c) a repair: an argument for a cited result supplied or corrected
             where the source's own argument leaves a step out or gets one
@@ -596,7 +597,8 @@ axioms:
       opening cites for that use fails (the cited section is on another
       matter, the cited setting is narrower than the use, or the cited page
       does not state the property), and no other source the opening cites
-      for the same use supports it, the Introduction states the failure no
+      before the question for the same use supports it, the Introduction
+      states the failure no
       later than the first sentence that relies on the property. When the
       property is the key property of an object from prior work (A3), the
       statement stands with the object's attached sentences if those come
@@ -630,12 +632,15 @@ axioms:
                            approximation or limit) and A4's exemptions.
         (2) Failure:       if q or s ∈ Open uses a property P of prior work
                            as a premise, and the article states that the
-                           support cited in the Introduction for that use
-                           fails, with no other cited source supporting the
+                           support cited before q for that use fails, with
+                           no other source cited before q supporting the
                            same use, then a sentence of the Introduction at
                            or before the first such s (or before q if only q
-                           uses P) states the failure, and q does not
-                           presuppose P where its support fails.
+                           uses P) states the failure, and, when P is the key
+                           property of an object whose attached sentences
+                           (A3) come before that s, it is stated with them;
+                           and q does not presuppose P where its support
+                           fails.
         Vacuous:           if the Introduction has no q, nothing is
                            constrained.
       Narrowing of A3 (named; recorded on A3 as narrowed_by): for an attached
@@ -707,8 +712,8 @@ axioms:
       - description: "The same material with the limit stated before the question, the question reposed, and the extension after it"
         content: |
           ¶1. The rank test for a shift is consistent for bounded
-          observations (Source R, 1998, Theorem 2); R's proof uses the bound
-          at one step (p. 7), so it does not cover unbounded observations.
+          observations (Source R, 1998, Theorem 2); the theorem assumes
+          bounded observations (p. 7) and so does not cover unbounded ones.
           ¶3. This article asks whether the test remains consistent when the
           observations are unbounded with finite fourth moments, and if so
           how fast its power grows with the sample size. Adapting R's
@@ -716,8 +721,9 @@ axioms:
           observations (Proposition 1), and then derive the rate.
         explanation: |
           Before the question each sentence says what R states, at the page
-          cited, and the limit of R's support is stated where consistency
-          first appears. The question asks whether consistency holds instead
+          cited (the assumption is on p. 7; that it excludes unbounded
+          observations follows from it by definition), and the limit of R's
+          support is stated where consistency first appears. The question asks whether consistency holds instead
           of presupposing it. The extension of R, kind (b), is the article's
           Proposition 1 and comes after the question, where it is read as
           what the article adds. The excerpt is taken to begin after the
