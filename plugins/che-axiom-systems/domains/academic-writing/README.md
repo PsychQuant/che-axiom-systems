@@ -22,7 +22,7 @@ follow and check it.
 | `A2_motivated_by_prefix` | Each element of a scholarly article is called for by what precedes it | An example, a definition, a finding or a quotation arrives only after the reader holds the question it answers. Generalizes `mathematical-writing/A5_motivated_by_prefix`. |
 | `A3_literature_at_introduction` | Each object is introduced with its own literature; the broad review comes later | Where an object from prior work first appears, one or two sentences give its source and the property the article relies on; the wider review goes in a later section of its own. |
 | `A4_own_results_after_question` | In the Introduction, the article's own results come after the research question | Before the Introduction states the research question it gives what is known, the setting and the gap; what the article itself establishes comes after the question. |
-| `A5_gap_stated_before_question` | Before the research question, the literature's gap is stated, not closed by the author's own step | A sentence about prior work before the question says only what a cited passage states; a step no source states (joining cited results, a further inference, a repair) is named as the gap and taken after the question. Narrows A3's faithfulness clause before the question. |
+| `A5_gap_stated_before_question` | Before the research question, the literature's gap is stated, not closed by the author's own step | Before the question, sentences about prior work say what the cited passages state and, as the author's assessment, what they leave unshown or where their support fails; an own step (join, extension, repair), marked or not, comes after the question. Narrows A3 before the question (recorded on A3 as `narrowed_by`). |
 
 ## Provenance
 
