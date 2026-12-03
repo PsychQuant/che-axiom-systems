@@ -308,13 +308,15 @@ axioms:
     name: "Each object is introduced with its own literature; the broad review comes later"
     one_liner: "Where an object from prior work first appears, one or two sentences give its source and the property the article relies on; the wider review goes in a later section of its own."
     narrowed_by: |
-      A5_gap_stated_before_question (added 2026-12-03). In the sentences of
-      an Introduction before its research question, the faithfulness
-      clause's alternative "marked as the article's own" is not available,
-      and the same holds for the last sentence of the compliant example
-      below when that example stands before the question: a further step
-      is cited to a source that states it, or the opening says it is not
-      shown and the step comes after the question.
+      A5_gap_stated_before_question (added 2026-12-03). For an attached
+      sentence that itself stands in an Introduction before its research
+      question, the faithfulness clause's alternative "marked as the
+      article's own" is not available, and the same holds for the last
+      sentence of the compliant example below when it stands there: a
+      further step is cited to a source that states it, or the sentence
+      says, with its scope, that the step is not shown, and the step comes
+      after the question. Attached sentences after the question are not
+      affected.
 
     statement_natural: |
       In a scholarly article of any discipline, the place where an object
@@ -552,103 +554,115 @@ axioms:
 
   - id: "A5_gap_stated_before_question"
     name: "Before the research question, the literature's gap is stated, not closed by the author's own step"
-    one_liner: "Before the Introduction states its question, what it says about prior work is what the cited passages state; where that work leaves a step unshown or its support fails, the opening says so, and the author's own step comes after the question."
+    one_liner: "Before the Introduction states its question, it says what each cited source states and, with a checkable scope, what the cited works leave unshown or where their support fails; the author's own step comes after the question."
 
     statement_natural: |
-      In a scholarly article whose Introduction states a research question
-      (as in A4), the sentences of the Introduction before that statement
-      that speak about prior work do two things, and only two: they say
-      what the cited passages state, and they say, as the author's own
-      assessment, what those passages do not establish or where their
-      support fails. An assessment of this second kind names its scope (for
-      example "in the works read") and names what is missing or failing; it
-      does not supply the missing step.
-      "Author's own step" is a closed list of three kinds; a sentence is
-      classified by the first kind that applies, and no fourth kind may be
-      added because it resembles one of these:
-        (1) a join: a conclusion reached by putting together two or more
-            cited results when none of the cited passages states it;
-        (2) an extension: a conclusion drawn from one cited result that its
+      An author who knows how to close a gap in the literature tends to
+      close it while describing the literature. In an Introduction that
+      states a research question (as in A4), four duties hold for the
+      sentences of the Introduction that come before that statement. Only
+      the Introduction is in scope: the abstract is not.
+
+      (1) Attribute only what the source states. Each clause that says what
+      a source states, shows or proves is checked against that source's
+      cited passage, source by source; a passage of another source does not
+      support it. A restatement that follows from the passage by a
+      definition the reader has already been given, with no estimate
+      substituted, no approximation and no limit taken, counts as stated
+      (the square root of a variance a source gives may be called its
+      standard error).
+
+      (2) Take no step of your own. An author's own step is one of three
+      kinds, a closed list (no fourth may be added because it resembles one
+      of these), and a clause is classified by the first that applies:
+        (a) a join: a conclusion reached by putting together two or more
+            cited results when no cited passage states it;
+        (b) an extension: a conclusion drawn from one cited result that its
             passage does not state, such as a stronger property, a wider
             setting or another object;
-        (3) a repair: a step that a cited proof leaves out, or gets wrong,
+        (c) a repair: a step that a cited proof leaves out, or gets wrong,
             in the cited result's own setting, supplied or corrected.
-      Before the research question no sentence takes an author's own step,
-      whether or not it marks the step as the author's. The step is placed
-      after the question, with the article's results, or in a later
-      section; where it stood, the opening states what is not shown.
-      Two things are not an author's own step; the list is closed:
-        (1) a restatement that follows from a cited statement by a
-            definition the reader has already been given, with no estimate
-            substituted, no approximation and no limit taken (the square
-            root of a variance that a source gives is called a standard
-            error);
-        (2) what A4 exempts: an illustration obtained directly from
-            definitions already given that takes no side, and a roadmap
-            pointer in the sense of A1.
-      Problems stated: when the opening uses a property of prior work as
-      the ground for what follows, and the article itself states anywhere
-      that the cited support for that property fails (the cited section is
-      on another matter, the cited setting is narrower than the use made of
-      it, or the cited page does not state the property), the opening says
-      so where it uses the property, and does not leave the reader to meet
-      the failure only later.
-      This axiom narrows A3 before the research question and is recorded on
-      A3 as `narrowed_by`: A3's alternative "marked as the article's own"
-      is not available there. A statement that a key property's support
-      fails belongs to that property's literature, so under A3 it stands
-      with the attached sentences, not in the review section.
+      No clause before the question takes such a step, whether or not it is
+      marked as the author's. The step is placed after the question, with
+      the article's results, or in a later section. This withdraws, before
+      the question, A3's alternative "marked as the article's own"; the
+      withdrawal is recorded on A3 as `narrowed_by`.
+
+      (3) State the gap. Where the question or the opening needs a step that
+      the cited works do not establish, the opening says so as the author's
+      assessment: what is not established, and over which works. The scope
+      is one a reader can check: the works the article cites, or works the
+      sentence names. The assessment supplies no step. When the question
+      would presuppose the missing step, it is asked in a form that does not
+      (for instance, whether the step holds), as A4's Reposing asks for an
+      own result.
+
+      (4) State a failure of support before the property is relied on.
+      When the question, or a sentence before it, relies on a property of
+      prior work, and the article states anywhere that the cited support of
+      that property fails (the cited section is on another matter, the
+      cited setting is narrower than the use made of it, or the cited page
+      does not state the property), the opening states the failure no later
+      than the first sentence that relies on the property. If the object's
+      attached sentences under A3 come first and state it there, that
+      satisfies this duty; a property relied on in a setting wider than its
+      source's is stated, at the object's introduction, as its source states
+      it together with the limit, which is how A3's key property is given
+      faithfully in such a case.
+
       Relation to A4: A4's list for the sentences before the question
-      already excludes a conclusion no source states, since such a
-      conclusion is not "known and cited". This axiom makes that check
-      operational (a sentence is known and cited only if the cited
-      passages state it, and the closed list says what an own step is,
-      marked or not) and adds the obligation "Problems stated", which A4
-      does not impose. The converse of
+      already excludes a conclusion no source states, because such a
+      conclusion is not "known and cited". Duties (1) and (2) make that
+      check operational: a clause is known and cited only if the cited
+      passage of the source it names states it, and the closed list says
+      what an own step is, marked or not. Duty (4) adds what A4 does not
+      impose: a property used by the question must carry its known limit
+      into the opening. The converse of
       `mathematical-writing/A6_prior_result_attribution`: A6 keeps a known
       result from being presented as new; this axiom keeps the author's
       step from being presented as known.
 
     statement_formal: |
       Let q be the first sentence of the Introduction that states the
-      research question (as in A4). Let Lit be the sentences s of the
-      Introduction with pos(s) < pos(q) that make a claim about prior work,
-      and for s ∈ Lit let Cited(s) be the union of what the passages cited
-      in the paragraph of s state.
-      Let Step(s) hold when s states a conclusion of one of the closed kinds
-      {join, extension, repair} that is not contained in Cited(s), excluding
-      the closed set Exempt = {definitional restatement, A4's exemptions}.
-      Let Assess(s) hold when s states, with its scope, that a step is not
-      established by the cited works or that a cited support fails, and
-      supplies no step.
-        Faithful before q:  ∀ s ∈ Lit, every claim of s about prior work is
-                            in Cited(s) or Assess(s) holds; and ¬Step(s),
-                            whether or not s marks the step as the
-                            author's.
-        Problems stated:    if some s with pos(s) < pos(q) uses a property
-                            P of prior work as ground, and the article
-                            contains a sentence t stating that the cited
-                            support of P fails, then some sentence s' with
-                            pos(s') < pos(q) in the paragraph of s has
-                            Assess(s') for that failure.
-        Placement:          a sentence that takes the step has pos > pos(q).
-        Vacuous:            if the Introduction has no q, nothing is
-                            constrained.
-      Narrowing of A3 (named, recorded on A3 as narrowed_by): for intro(o)
-      with pos(intro(o)) < pos(q), A3.Faithful's alternative "marked as the
+      research question (as in A4); let Open be the sentences of the
+      Introduction with position before q. For a clause c of a sentence in
+      Open, let Src(c) be the source c attributes content to, if any, and
+      Pass(c) what the passage of Src(c) cited for c states, closed under
+      definitional restatement (no estimate, approximation or limit).
+        (1) Attribution:  ∀ c with Src(c) defined, content(c) ⊆ Pass(c).
+        (2) No own step:  no clause in Open states a conclusion of a kind in
+                          {join, extension, repair} (first applicable kind)
+                          that no cited passage states, marked or unmarked.
+        (3) Gap:          if q or a sentence in Open needs a step S that no
+                          passage cited in the article states, some clause in
+                          Open states that S is not established, with a scope
+                          W that is the article's reference list or a list
+                          named in the clause, and supplies no step; and q
+                          does not presuppose S.
+        (4) Failure:      if q or s ∈ Open relies on a property P of prior
+                          work, and some sentence of the article states that
+                          the cited support of P fails, then a clause at or
+                          before the first sentence relying on P states that
+                          failure.
+        Vacuous:          if the Introduction has no q, nothing is
+                          constrained.
+      Narrowing of A3 (named; recorded on A3 as narrowed_by): for an attached
+      sentence a with a ∈ Open, A3.Faithful's alternative "marked as the
       article's own" is withdrawn.
-      Independence from A4:
-        Problems stated can fail while A4 holds: every sentence before q is
-        known and cited, a definition, or a gap, yet the article states in a
-        later section that the support of a property used in the opening
-        fails, and the opening says nothing of it. Conversely, A4's Order
-        can fail while this axiom holds: a result of the article about its
-        own question, not a claim about prior work (so not in Lit), stands
-        before q, and the opening states every problem it relies on.
+      Independence from A4: (4) can fail while A4 holds. In the first
+      violation below every sentence before q is known and correctly cited,
+      the question relies on consistency in a setting wider than its source,
+      a later section states that the source does not cover that setting,
+      and the opening is silent. Conversely A4's Order can fail while this
+      axiom holds: a result of the article about its own question, which
+      attributes nothing to a source and is not one of the three kinds of
+      step about prior work, stands before q, and the opening meets duties
+      (1) to (4).
       Remedy — move and replace, do not delete:
-        move the step to a position after q; where it stood, state what the
-        cited passages show, what they do not, and any failure of their
-        support.
+        move the step after q; where it stood, state what the cited sources
+        state, what the cited works leave unshown, and any failure of their
+        support; ask the question in a form that does not presuppose the
+        step.
 
     rationale: |
       The opening of an Introduction is where the reader learns what is
@@ -660,64 +674,67 @@ axioms:
       so the question the article goes on to ask looks either answered
       already or unmotivated. Marking the step as the author's does not
       repair this before the question, because the reader cannot yet tell
-      what the step is for. After the question the same step is read as
-      what the article adds, which is what it is. The obligation to state
-      problems where a property is used follows from the same reading: a
-      property met in the opening is taken as settled, and a failure of
-      its support disclosed only in a later section reaches the reader
-      after the property has done its work. The definitional restatement is
-      exempt because it adds nothing a reader could check against a source;
-      substituting an estimate or taking a limit is not such a restatement.
+      what the step is for; after the question the same step is read as
+      what the article adds, which is what it is. A failure of support that
+      the article knows of but discloses only in a later section reaches the
+      reader after the property has done its work in the question. Scopes
+      are tied to the reference list or to named works because "the
+      literature" is a scope no reader can check.
 
     violations:
-      - description: "A property used as ground in the opening, while a later section of the same article says its cited support fails"
+      - description: "The question relies on a property in a setting wider than its source, the article later says the source does not cover it, and the opening is silent"
         content: |
-          ¶1. The rank test for a shift (Source R, 1998, Theorem 2) is
-          consistent, and it is the test used in the field.
-          ¶3. This article asks how fast the test's power grows with the
-          sample size when the observations are heavy-tailed.
-          §5. R's Theorem 2 assumes bounded observations (p. 7), so it does
-          not cover the heavy-tailed case studied here.
+          ¶1. The rank test for a shift is consistent for bounded
+          observations (Source R, 1998, Theorem 2).
+          ¶3. This article asks how fast the power of this consistent test
+          grows with the sample size when the observations are unbounded
+          with finite fourth moments.
+          §5. R's Theorem 2 assumes bounded observations (p. 7); its proof
+          does not cover the observations studied here.
         explanation: |
-          Every sentence before the question is known and cited or a
-          setting, so A4 holds. But ¶1 uses consistency as the ground for
-          the question while §5 states that R's support does not cover the
-          case, and the opening says nothing of it: Problems stated fails.
-          The reader takes consistency as settled for heavy-tailed data and
-          meets the limit only in §5. (Constructed for this axiom; not
-          quoted from a manuscript.)
+          ¶1 attributes to R exactly what R proves, so A4's list before the
+          question holds and duties (1) and (2) hold. The question calls the
+          test consistent for unbounded observations, relying on a property
+          whose cited support §5 says does not reach that case; the opening
+          does not say so, and the question presupposes the missing step.
+          Duties (3) and (4) fail. (Constructed for this axiom; not quoted
+          from a manuscript.)
       - description: "An extension marked as the author's, before the question"
         content: |
           ¶1. Source R (1998, Theorem 2) proves the rank test consistent for
-          bounded observations. We note that the same argument goes through
-          for observations with finite fourth moments.
-          ¶3. This article asks how fast the test's power grows with the
-          sample size when the observations are heavy-tailed.
+          bounded observations. By the same argument, which we give in
+          Section 3, the test is also consistent for observations with
+          finite fourth moments.
+          ¶3. This article asks how fast the power of the test grows with
+          the sample size for such observations.
         explanation: |
-          The second sentence of ¶1 draws from R a conclusion in a wider
-          setting that R does not state (kind 2), and marks it as the
-          author's. A3's faithfulness clause read alone would accept the
-          marking; A4's list before the question already excludes the
-          sentence, and this axiom says so explicitly and says what replaces
-          it. (Constructed for this axiom.)
+          The second sentence of ¶1 is the author's (it says the argument is
+          given in this article) and draws from R a conclusion in a wider
+          setting that R does not state: kind (b). A3's faithfulness clause
+          read alone accepts a further step "marked as the article's own";
+          duty (2) withdraws that alternative before the question. A4's list
+          before the question also excludes the sentence, since it is not
+          known and cited. (Constructed for this axiom.)
 
     compliant:
-      - description: "The same material with the gap and the failure stated before the question, and the extension after it"
+      - description: "The same material with the limit and the gap stated before the question, the question reposed, and the extension after it"
         content: |
-          ¶1. The rank test for a shift is the test used in the field; its
-          consistency is proved for bounded observations (Source R, 1998,
-          Theorem 2), and R's proof uses the bound at one step (p. 7). No
-          work read proves consistency for unbounded observations.
-          ¶3. This article asks how fast the test's power grows with the
-          sample size when the observations are heavy-tailed. We first show
-          that the test is consistent when the observations have finite
-          fourth moments (Proposition 1), and then derive the rate.
+          ¶1. The rank test for a shift is consistent for bounded
+          observations (Source R, 1998, Theorem 2); R's proof uses the bound
+          at one step (p. 7), and none of the works this article cites
+          treats unbounded observations.
+          ¶3. This article asks whether the test remains consistent when the
+          observations are unbounded with finite fourth moments, and if so
+          how fast its power grows with the sample size. We first show that
+          it is consistent for such observations (Proposition 1), and then
+          derive the rate.
         explanation: |
-          Before the question each sentence says what R states or says,
-          with its scope, what no work read states; the limit of R's support
-          is stated where consistency is used. The extension is the
-          article's Proposition 1 and comes after the question, where it is
-          read as what the article adds. The terms used (rank test, shift,
-          consistency, heavy-tailed) are taken to have been defined where
-          the excerpt begins. (Constructed for this axiom, like the
-          violations.)
+          Before the question each clause either says what R states, at the
+          page cited, or says, over the reference list, what is not
+          established; the limit of R's support is stated where consistency
+          first appears. The question asks whether consistency holds instead
+          of presupposing it, and the extension is the article's
+          Proposition 1, after the question. The excerpt is taken to begin
+          after the rank test and the shift model have been defined; R is
+          the test's source and consistency its key property, attached at
+          ¶1 as A3 asks. (Constructed for this axiom, like the violations.)
