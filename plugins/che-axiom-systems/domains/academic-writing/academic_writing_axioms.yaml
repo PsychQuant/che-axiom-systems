@@ -737,7 +737,7 @@ axioms:
 
   - id: "A6_technical_detail_where_used"
     name: "The Introduction carries no technical detail that only a later section uses"
-    one_liner: "A technical detail that the Introduction's question, gap, contributions or attached literature do not need is not stated in the Introduction; if a later section uses it, it is supplied there, before that use."
+    one_liner: "A technical detail that the Introduction's core (its question, gap, contributions, and the source and key property of what it builds on) does not state or depend on is not stated in the Introduction; a later section that uses it supplies it before the use."
 
     statement_natural: |
       The opening of an article is read to learn what the article asks and
@@ -745,20 +745,23 @@ axioms:
       the steps of a derivation or a notation there has to carry them through
       pages in which they are not used. So the Introduction of a scholarly
       article, of any discipline, states only the technical detail that its
-      core needs, and a detail that a later section uses is supplied there,
-      before that use. The abstract is not in scope.
+      core needs. The abstract is not in scope.
 
-      The core of the Introduction is a closed list (no fifth may be added
-      because it resembles one of these):
+      The core of the Introduction is a closed list of contents, not of
+      sentences (no fifth may be added because it resembles one of these):
         (i)   the research question;
-        (ii)  the statements of the gap (as in A4) and of a failure of
-              support (as in A5);
-        (iii) the statements of the article's own contributions, after the
-              question (as in A4);
-        (iv)  the sentences A3 attaches to an object from prior work.
-      A technical detail is needed when a core sentence states it or depends
-      on it (A1's sense), directly or through a chain of sentences of the
-      Introduction each of which depends on the next.
+        (ii)  the gap (as in A4) and a failure of cited support (as in A5);
+        (iii) the article's own contributions: after the question when the
+              Introduction states one (as in A4), otherwise wherever the
+              Introduction states them;
+        (iv)  for an object from prior work, its source and its key property
+              (as in A3).
+      A technical detail is needed when a core content states it as part of
+      what it asks, claims or attributes, or depends on it (A1's sense),
+      directly or through another needed item that depends on it. Writing a
+      detail into a core sentence does not make it needed: a proof method
+      added as a clause to the sentence that attributes a key property is not
+      part of the key property.
 
       A technical detail is an item (in A1's sense) of one of six kinds, a
       closed list (no seventh may be added because it resembles one of
@@ -774,132 +777,137 @@ axioms:
 
       Four exemptions, a closed list (no fifth may be added because it
       resembles one of these):
-        (1) the definition of an object that the question is about,
+        (1) the definition of an object that the research question names,
             formula included;
-        (2) a condition that a sentence of the Introduction must carry to
-            attribute to its source no more than the source states (A3's
-            faithfulness). A condition is exempt when dropping it from that
-            sentence would make the sentence say more than the source;
-            when every condition is of this kind, all of them stay, or the
-            sentence is narrowed to a claim that needs fewer, such as "under
-            conditions on the population and the sampling fraction";
+        (2) the conditions a sentence of the Introduction must keep so that
+            it attributes to its source no more than the source states (A3's
+            faithfulness). Removals under this axiom are judged together:
+            after all of them, every such sentence must still say no more
+            than its source. When every condition is needed for that, the
+            sentence keeps them, or is narrowed to a claim that needs fewer,
+            such as "under conditions on the population and the sampling
+            fraction";
         (3) a locator in a citation: a page, a section, a theorem or an
             equation number of the cited work;
         (4) a statement that A5's second duty requires: that the cited
             support of a property fails, and the limit it is stated with.
 
       A technical detail that is neither needed nor exempt is not stated in
-      the Introduction. If a sentence outside the Introduction and the
-      abstract depends on it, it is supplied before the first such sentence,
-      normally in that sentence's section; if none does, this axiom does not
-      say whether it appears elsewhere. The detail is moved, not its whole
-      sentence: a sentence that also states a needed or exempt item is split
-      so that those stay. Moving it creates no forward dependence, because no
-      core sentence depends on it.
+      the Introduction. Where it goes is otherwise A1's matter: a later
+      section that uses it supplies it before the use. This axiom does not
+      say whether an unused detail appears anywhere.
 
     statement_formal: |
-      Let Intro be the sentences of the Introduction and Body the sentences
-      after it (the abstract excluded). Let Core ⊆ Intro be the sentences of
-      kinds (i)–(iv). Let Tech be the items of kinds (a)–(f), and Exempt the
-      items of exemptions (1)–(4). For an item x let Stated(x) be the
-      sentences that state x, intro(x) the first sentence that supplies its
-      content, and Dep(x) the sentences that depend on x (as in A1).
-        Needed:    x is needed iff some c ∈ Core has c ∈ Stated(x) or
-                   c ∈ Dep(x), or c depends on a sentence s ∈ Intro with
-                   s ∈ Dep(x), through a chain of sentences of Intro each
-                   depending on the next.
-        Out:       for x ∈ Tech \ Exempt not needed, Stated(x) ∩ Intro = ∅.
-        Placement: for such x with Dep(x) ∩ Body ≠ ∅, let u be the first
-                   sentence of Dep(x) ∩ Body; then intro(x) ∈ Body and
-                   intro(x) comes before u.
+      Let Intro be the sentences of the Introduction (the abstract excluded),
+      Core the core contents (i)–(iv), each a question, claim or attribution,
+      Tech the items of kinds (a)–(f), and Exempt the items of exemptions
+      (1)–(4). For an item x let Stated(x) be the sentences that state it.
+      For a content c let Part(c) be the items c states as part of what it
+      asks, claims or attributes; c, or an item y, depends on x in A1's sense.
+        Needed:   the least set N of items with: x ∈ N if, for some c ∈ Core,
+                  x ∈ Part(c) or c depends on x; and x ∈ N if some y ∈ N
+                  depends on x.
+        Out:      for x ∈ Tech \ (Exempt ∪ N), Stated(x) ∩ Intro = ∅.
+        Faithful: exemption (2) is applied to the result of all removals
+                  together: each sentence of Intro that attributes a result
+                  to a source states no more than the source.
+      A6 adds no placement rule: an item it keeps out of the Introduction is
+      placed by A1 (supplied before every sentence that depends on it).
       Independence:
         A1 can hold while A6 fails: a detail stated early and used late is
         not a forward dependence. A6 can hold while A1 fails elsewhere. A3
-        constrains what is attached to an object at its introduction and
-        where the wider review goes; its attached source and key property
-        are core, and the conditions its faithfulness needs are exempt, so A6
-        does not remove them; a technical item inside the review section is
-        placed by A6 only if it was stated in the Introduction. A4 and A5
-        constrain what is said before the question about results; A6
-        constrains how much technical content the Introduction carries,
-        before or after the question, and exempts the statements A5 requires.
+        constrains what is attached to an object and where the wider review
+        goes; its source and key property are core and the conditions its
+        faithfulness needs are exempt, so A6 does not remove them, and A6
+        places nothing in the review section. A4 and A5 constrain what is
+        said before the question about results; A6 constrains how much
+        technical content the Introduction carries, before or after the
+        question, and keeps the statements A5 requires.
       Remedy — move the item, not the sentence:
         remove x from the sentences of Intro that state it, splitting a
-        sentence if it also states a needed or exempt item, and supply x in
-        Body before its first use there. A1's precaution for moving text
-        applies: find the places that refer to the moved text first.
+        sentence that also states a needed or exempt item. Before moving,
+        find every sentence that depends on x (A1's precaution); a sentence
+        of the Introduction outside the core that depends on x moves with x
+        or is rewritten so that it does not use x, or the move creates a
+        forward dependence A1 forbids. If a later sentence uses x, supply x
+        before the first such sentence, normally in its section.
 
     rationale: |
       A reader of the opening has to decide what the article asks and whether
       the answer matters; technical detail does not help with either and
       competes for the reader's attention with what does. Detail stated early
-      also has to be remembered until it is used, often pages later, or
-      looked up again when it is; stated just before its use, it is read when
-      the reader needs it and checked against the argument that uses it.
-      "Needed" is measured from the core, not from any sentence: otherwise a
-      technical passage could keep its own notation by using it in its next
-      sentence. The exemptions keep this axiom from undoing A3, which asks for
-      the source and the key property and for faithful attribution, A5, which
-      asks for a known failure of support to be stated, and the citation
-      rules, which ask for a locator.
+      also has to be remembered until it is used, often pages later; stated
+      just before its use, it is read when the reader needs it and checked
+      against the argument that uses it. "Needed" is measured from the core
+      contents, not from sentences: otherwise a detail could be kept by
+      writing it into a core sentence, or a technical passage could keep its
+      own notation by using it in its next sentence. The exemptions keep this
+      axiom from undoing A3 (the source, the key property and faithful
+      attribution), A5 (a stated failure of support) and the citation rules
+      (a locator).
 
     violations:
-      - description: "Conditions of a cited theorem, the method of its proof and an abbreviation stated in the Introduction, though the core does not need them"
+      - description: "Conditions of a cited theorem, the method of its proof and an abbreviation stated in the Introduction, though no core content needs them"
         content: |
           ¶1. The ratio estimator of a population total multiplies the
-          population total of an auxiliary variable by the ratio of the two
-          sample totals. Under conditions on the population and the sampling
-          fraction, its bias in sampling without replacement tends to zero at
-          the rate 1/n (Source S, 2001, Theorem 3, p. 12). S's conditions are
-          a bounded fourth moment of the ratio and a sampling fraction that
-          tends to a constant strictly between 0 and 1; S proves the theorem
-          with a central limit theorem for sampling without replacement, and
-          we write HT for the Horvitz–Thompson form of the estimator.
+          population total of an auxiliary variable by the ratio of the
+          sample total of the study variable to the sample total of the
+          auxiliary variable (Source R, 1950). Under conditions on the
+          population and the sampling fraction, its bias in sampling without
+          replacement tends to zero at the rate 1/n (Source S, 2001,
+          Theorem 3, p. 12). S's conditions are a bounded fourth moment of
+          the ratio and a sampling fraction that tends to a constant strictly
+          between 0 and 1; S proves the theorem with a central limit theorem
+          for sampling without replacement, and we write HT for the
+          Horvitz–Thompson form of the estimator.
           ¶2. The theorem gives the rate of the bias, not its size at a given
-          sample size (p. 12).
+          sample size (Source S, 2001, p. 12).
           ¶3. This article asks how large the bias is in samples of 20 units.
-          §3 uses the fourth-moment condition in Lemma 2 and states Lemma 3
-          in terms of HT. No sentence of the article uses the sampling
-          fraction condition or S's method of proof.
+          The proof of Lemma 2 in §3 uses both conditions and compares the
+          estimator with HT. No sentence of the article uses S's method of
+          proof.
         explanation: |
           The third sentence of ¶1 states two conditions (kind (a)), S's
           method of proof (kind (b)) and the abbreviation HT (kind (e)). No
-          core sentence states or depends on them: the attached sentence
-          already reads "under conditions on the population and the sampling
-          fraction", which keeps it within what S states, so the conditions
-          are not exempt under (2); the gap (¶2) and the question (¶3) use
-          only the rate. The fourth-moment condition and HT have their first
-          uses in §3 and belong there, before Lemma 2 and Lemma 3. The
-          sampling-fraction condition and the method of proof have no use;
-          they leave the Introduction, and this axiom does not say whether
-          they appear elsewhere. (Constructed for this axiom; it is not
-          quoted from a manuscript. The excerpt is taken to open the
-          Introduction with the estimator as its object.)
+          core content states or depends on them: the attribution in the
+          second sentence already reads "under conditions on the population
+          and the sampling fraction" and says no more than S, so the
+          conditions are not exempt under (2); the gap (¶2) contrasts the
+          rate with the size at a given sample size, and the question (¶3)
+          asks for that size; neither uses the conditions, the method or HT.
+          They leave the Introduction; the conditions and HT are supplied in
+          §3 before the proof of Lemma 2, and this axiom does not say whether
+          the method of proof appears anywhere. (Constructed for this axiom;
+          it is not quoted from a manuscript. The excerpt is taken to open
+          the Introduction with the estimator as its object.)
 
     compliant:
-      - description: "The Introduction keeps the definition, the source, the key property with a faithful qualifier, and the locator; the conditions and the abbreviation are supplied in Section 3 before their use"
+      - description: "The Introduction keeps the definition, the sources, the key property with a faithful qualifier, and the locators; the conditions and the abbreviation are supplied in Section 3 before their use"
         content: |
           ¶1. The ratio estimator of a population total multiplies the
-          population total of an auxiliary variable by the ratio of the two
-          sample totals. Under conditions on the population and the sampling
-          fraction, its bias in sampling without replacement tends to zero at
-          the rate 1/n (Source S, 2001, Theorem 3, p. 12).
+          population total of an auxiliary variable by the ratio of the
+          sample total of the study variable to the sample total of the
+          auxiliary variable (Source R, 1950). Under conditions on the
+          population and the sampling fraction, its bias in sampling without
+          replacement tends to zero at the rate 1/n (Source S, 2001,
+          Theorem 3, p. 12).
           ¶2. The theorem gives the rate of the bias, not its size at a given
-          sample size (p. 12).
+          sample size (Source S, 2001, p. 12).
           ¶3. This article asks how large the bias is in samples of 20 units.
           §3. S's Theorem 3 assumes a bounded fourth moment of the ratio and
           a sampling fraction that tends to a constant strictly between 0
-          and 1 (Source S, 2001, p. 12). Lemma 2, which bounds the bias, uses
-          the fourth-moment condition. Write HT for the Horvitz–Thompson form
-          of the estimator; Lemma 3 is stated in terms of HT.
+          and 1 (Source S, 2001, p. 12). Write HT for the Horvitz–Thompson
+          form of the estimator. Lemma 2 bounds the bias in samples of n
+          units. Its proof uses both conditions and compares the estimator
+          with HT.
         explanation: |
-          ¶1 defines the object the question is about (exemption (1)) and
-          attaches its source and key property, the rate of the bias, as A3
-          asks; the qualifier "under conditions on the population and the
+          ¶1 defines the object the question names (exemption (1)) and
+          attaches its source and its key property, the rate of the bias, as
+          A3 asks; the qualifier "under conditions on the population and the
           sampling fraction" keeps the attribution within what S states
-          (exemption (2)), and the theorem number and page are locators
-          (exemption (3)). ¶2 is the gap and ¶3 the question; both use the
-          rate stated in ¶1. The conditions and HT are supplied in §3 before
-          Lemma 2 and Lemma 3 use them. (Constructed for this axiom, like the
-          violation. The excerpt is taken to open the Introduction with the
-          estimator as its object; what calls for the estimator is not shown.)
+          (exemption (2)), and the theorem number and pages are locators
+          (exemption (3)). ¶2 states the gap and ¶3 the question. §3 states
+          the conditions and HT before the proof that uses them. (Constructed
+          for this axiom, like the violation. The excerpt is taken to open
+          the Introduction with the estimator as its object; what calls for
+          the estimator is not shown.)
