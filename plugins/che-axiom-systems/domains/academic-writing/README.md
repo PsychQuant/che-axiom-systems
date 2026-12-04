@@ -23,6 +23,7 @@ follow and check it.
 | `A3_literature_at_introduction` | Each object is introduced with its own literature; the broad review comes later | Where an object from prior work first appears, one or two sentences give its source and the property the article relies on; the wider review goes in a later section of its own. |
 | `A4_own_results_after_question` | In the Introduction, the article's own results come after the research question | Before the Introduction states the research question it gives what is known, the setting and the gap; what the article itself establishes comes after the question. |
 | `A5_gap_stated_before_question` | Before the research question, the literature's gap is stated, not closed by the author's own step | Two duties before the question: take no own step about prior work (join, extension, repair), marked or not; state a known failure of a source's support before the property is relied on, and do not let the question presuppose it. Narrows A3 before the question (recorded on A3 as `narrowed_by`). |
+| `A6_technical_detail_where_used` | A technical detail (closed list of six kinds) that the Introduction's core contents (question, gap or failure of support, contributions, and A3's source and key property) do not state or depend on is not stated in the Introduction; where it goes is A1's matter. Exempt: the definition of an object the question names, a minimal set of conditions needed for faithful attribution, citation locators, A5's failure statements | A technical detail (closed list of six kinds) that the Introduction's core (question, gap or failure statements, contributions, A3's attached sentences) does not state or depend on is not stated in the Introduction; if a later section uses it, it is supplied there before that use. Exempt: the definition of the question's object, conditions needed for faithful attribution, citation locators, A5's failure statements |
 
 ## Provenance
 
@@ -41,7 +42,8 @@ precedes it), A3 (each object introduced with its own literature, the broad
 review later) and A4 (in the Introduction, the article's own results after the
 research question) were added on 2026-11-23 at the author's request; A5 (before the
 research question, the literature's gap is stated, not closed by the author's own
-step) on 2026-12-03. Further axioms of article craft
+step) on 2026-12-03; A6 (the Introduction carries no technical detail that only a
+later section uses) on 2026-12-04. Further axioms of article craft
 belong here when they hold across disciplines; axioms specific to formal
 mathematical exposition stay in `mathematical-writing`.
 
