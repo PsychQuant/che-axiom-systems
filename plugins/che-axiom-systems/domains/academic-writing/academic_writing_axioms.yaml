@@ -36,6 +36,10 @@ meta:
     closed by the author's own step) was added on 2026-12-03, at the
     author's request, in their words:
       「這邊應該要點出過去的文獻有哪些問題而不是這樣直接推，academic writing這邊要注意，幫我加入axiom，剛開始提出問題的時候不能直接把自己的貢獻混入」
+    A6 (the Introduction carries no technical detail that only a later
+    section uses) was added on 2026-12-04, at the author's request, in their
+    words:
+      「有一些比較技術的東西可以往後面放， 通常文章剛開始不會有太多技術性的東西，加入axiom」
 
 # Primitive terms — undefined concepts that form the foundation
 primitives:
@@ -730,3 +734,139 @@ axioms:
           rank test and the shift model have been defined; R is the test's
           source and consistency its key property, attached at ¶1 as A3
           asks. (Constructed for this axiom, like the violations.)
+
+  - id: "A6_technical_detail_where_used"
+    name: "The Introduction carries no technical detail that only a later section uses"
+    one_liner: "A technical detail stated in the Introduction that no other sentence of the Introduction depends on goes to the later section that first uses it; the Introduction keeps the objects, their source and key property, the gap and the question."
+
+    statement_natural: |
+      The opening of an article is read to learn what the article is about
+      and why it is worth reading; a reader who meets the conditions of a
+      theorem, the steps of a derivation or a notation there has to carry
+      them through pages in which they are not used. So the Introduction of a
+      scholarly article, of any discipline, states only the technical detail
+      that the Introduction itself needs, and each other piece goes to the
+      section of the article that first uses it. The abstract is not in
+      scope.
+
+      A technical detail is an item (in A1's sense) of one of five kinds, a
+      closed list (no sixth may be added because it resembles one of these):
+        (a) the conditions or assumptions under which a result holds, beyond
+            the shortest qualifier described in exemption (2) below;
+        (b) how a source obtained its result: the theorems it applied, its
+            method of proof;
+        (c) a derivation, a proof or a step of either;
+        (d) a formula other than the one that defines an object the
+            Introduction is about;
+        (e) a notation or an abbreviation.
+
+      The test is dependence (A1's sense). A technical detail stated in the
+      Introduction stays there when another sentence of the Introduction
+      depends on it: the research question, a statement of the gap, or a
+      sentence that needs it to be understood or checked. Otherwise it is
+      stated at its first use outside the Introduction, in the section of
+      that use, and not in the Introduction. A detail that no sentence of the
+      article depends on is a matter for A2, not for this axiom.
+
+      Three exemptions, a closed list (no fourth may be added because it
+      resembles one of these):
+        (1) the source and the key property that A3 attaches to an object
+            from prior work at its introduction;
+        (2) the shortest qualifier of the setting without which a sentence
+            of the Introduction would attribute to a source more than it
+            states (A3's faithfulness): "for bounded observations", "when
+            each item has its own response function"; the full list of
+            conditions goes to the first use;
+        (3) a locator that a citation requires: a page, a section, a
+            theorem or equation number of the cited work.
+
+      Moving a detail later creates no forward dependence, because no
+      sentence of the Introduction depends on it; if one does, the detail is
+      not movable under this axiom, and A1 keeps it in place.
+
+    statement_formal: |
+      Let Intro be the sentences of the Introduction. Let Tech be the items of
+      the five kinds (a)–(e), excluding the closed set Exempt = {A3's source
+      and key property, the shortest faithful qualifier, a required
+      locator}. For an item x let intro(x) be the sentence that first
+      supplies its content and Dep(x) the sentences that depend on x (both as
+      in A1).
+        Needed:    x ∈ Tech is needed in Intro iff some s ∈ Intro with
+                   s ≠ intro(x) has s ∈ Dep(x).
+        Placement: for x ∈ Tech not needed in Intro with Dep(x) non-empty,
+                   intro(x) ∉ Intro, and intro(x) lies in the section of the
+                   first sentence of Dep(x), at or before that sentence.
+        Scope:     Intro only; the abstract and the later sections are not
+                   constrained by this axiom.
+      Independence:
+        A1 can hold while A6 fails: a detail stated early and used late is
+        not a forward dependence. A6 can hold while A1 fails elsewhere in the
+        article. A3 constrains what is attached to an object at its
+        introduction and where the wider review goes; A6 constrains which
+        technical content stays in the Introduction. A3's attached sentences
+        and the qualifier they need are exempt here, so the two do not
+        conflict. A4 and A5 constrain what is said before the question about
+        results; A6 constrains how much technical content is said, before or
+        after the question.
+      Remedy — move, do not delete:
+        if x ∈ Tech is stated in Intro and not needed there, move the
+        sentence that states it to the first use of x; if nothing uses x, A2
+        decides whether it stays at all.
+
+    rationale: |
+      A reader of the opening has to decide what the article asks and whether
+      the answer matters; technical detail does not help with either and
+      competes for the reader's attention with what does. Detail stated early
+      also has to be remembered until it is used, often pages later, or
+      looked up again when it is; stated at its first use, it is read when
+      the reader needs it and checked against the argument that uses it.
+      The dependence test keeps the rule from removing what the opening
+      relies on: a condition that the research question turns on, or one
+      that makes a sentence about a source faithful, stays. The exemptions
+      keep this axiom from undoing A3, which asks for the source and the key
+      property at an object's introduction, and from undoing the citation
+      rules, which ask for a locator.
+
+    violations:
+      - description: "The conditions of a cited theorem, the method of its proof and an abbreviation in the Introduction, used only in Section 3"
+        content: |
+          ¶1. The ratio estimator of a population total is consistent
+          (Source S, 2001, Theorem 3, p. 12). S's theorem assumes sampling
+          without replacement from a finite population, a bounded fourth
+          moment of the ratio and a sampling fraction that tends to a
+          constant strictly between 0 and 1, and its proof applies a central
+          limit theorem for sampling without replacement to the
+          Horvitz–Thompson form of the estimator, written HT below.
+          ¶2. In small samples its bias can be large.
+          ¶3. This article asks how large the bias is in samples of 20 units.
+          §3 uses the bounded fourth moment in the proof of Lemma 2 and writes
+          HT there; no sentence of the Introduction after ¶1 mentions them.
+        explanation: |
+          The conditions of S's theorem (kind (a)), how S proved it (kind
+          (b)) and the abbreviation HT (kind (e)) are not needed by ¶2, ¶3 or
+          any other sentence of the Introduction; their first use is §3, so
+          they belong there. "Sampling without replacement" is the one
+          condition the question's setting turns on and could stay as the
+          shortest qualifier. (Constructed for this axiom; it is not quoted
+          from a manuscript.)
+
+    compliant:
+      - description: "The Introduction keeps the source, the key property and the qualifier; the full conditions and the abbreviation go to Section 3"
+        content: |
+          ¶1. The ratio estimator of a population total is consistent in
+          sampling without replacement from a finite population (Source S,
+          2001, p. 12).
+          ¶2. In small samples its bias can be large.
+          ¶3. This article asks how large the bias is in samples of 20 units.
+          §3. S's Theorem 3 (p. 12) assumes, besides sampling without
+          replacement, a bounded fourth moment of the ratio and a sampling
+          fraction that tends to a constant strictly between 0 and 1; Lemma 2
+          uses the fourth moment. Write HT for the Horvitz–Thompson form of
+          the estimator.
+        explanation: |
+          ¶1 gives the source and the key property (A3) with the shortest
+          qualifier that keeps it faithful to S, exemption (2); the page is a
+          required locator, exemption (3). The rest of S's conditions and the
+          abbreviation arrive in §3, where Lemma 2 uses them. How S proved
+          the theorem is not used anywhere and is left out (A2). (Constructed
+          for this axiom, like the violation.)

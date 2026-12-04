@@ -23,7 +23,8 @@
             flow, 行文順序, 例子擺放, motivation, 承接, transition, 開場例子,
             literature review, 文獻回顧, related work, 引用文獻放哪, 第一次介紹, introduce with citation,
             引言, introduction, 研究問題, research question, 研究結果, 結果預告, 太早揭露, own results, preview of results,
-            文獻的問題, 文獻缺口, literature gap, 自己的推論, 混入貢獻, own step, problem statement]
+            文獻的問題, 文獻缺口, literature gap, 自己的推論, 混入貢獻, own step, problem statement,
+            技術細節, 太技術, technical detail, 條件放後面, conditions later, 開頭太技術]
 - domain: apa7-style
   aliases: [APA, apa7, APA格式]
   keywords: [引用格式, citation, 參考文獻, reference, in-text citation, DOI, 期刊格式, 學術格式規範, biblatex-apa-zh, 中文引用, 全形括號]
