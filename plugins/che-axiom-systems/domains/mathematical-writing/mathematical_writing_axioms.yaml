@@ -715,7 +715,7 @@ axioms:
 
   - id: "A7_equivalence_is_not_identity"
     name: "Equivalent is not the same: a comparison names the relation it has established"
-    one_liner: "When two statements, conditions or constructions are compared, the text says which relation holds between them (the same, equivalent under stated conditions, a special case, one implying the other) and how their framings differ; equivalence is never written as sameness, and what one text is said to cover of another is limited to the assertions for which a relation was established."
+    one_liner: "When two statements, conditions or constructions are compared, the text says which relation holds between them (the same, equivalent under stated conditions, a special case, one implying the other) and how their framings differ; equivalence is never written as sameness, and what one text is said to cover of another is limited to named assertions that the other text is shown to supply."
 
     statement_natural: |
       Two pieces of mathematics can be equivalent and still be different
@@ -736,10 +736,11 @@ axioms:
       the same way and assert the same thing. "Equivalent" is for two
       statements each of which follows from the other; the text says under
       which conditions, and gives or cites the argument; "if and only if"
-      says the same. For two constructions, the relation is stated between
-      named assertions about them, such as that each vanishes. "A special
-      case", "implies" and "contains" are used in the direction that was
-      shown. When
+      says the same. For constructions, the text states which assertions
+      about them are equivalent or imply one another, such as that each
+      vanishes; when the constructions themselves are shown to be identical,
+      it says that. "A special case", "implies" and "contains" are used in
+      the direction that was shown. When
       the relation was checked only in part (the two agree where one of them
       vanishes; they agree in one model), the text says which part.
 
@@ -752,8 +753,11 @@ axioms:
 
       (3) Limit what is said to be covered. A sentence saying that one text
       "already has", "covers" or "contains" what another does is a claim
-      about particular assertions. It is made for the assertions for which a
-      relation under (1) was established, and it names them. It extends to a
+      about particular assertions. The text names the assertions said to be
+      covered, and establishes that the other text supplies each of them
+      under the stated conditions; a relation in the other direction, such
+      as the covered assertion implying the other text's, does not show
+      this. Coverage extends to a
       whole result only when every assertion of the result is shown to be
       covered. Coverage of some assertions does not by itself establish
       coverage of the construction, of its other properties, or of what is
@@ -788,8 +792,9 @@ axioms:
       Framing:   the text compares S and S′  ∧  Frame(S) ≠ Frame(S′)  ⇒  the
                  comparison states the difference of framing.
       Coverage:  "X has R" or "X covers R" is asserted for a named set 𝒜 of
-                 assertions of R, each standing in a named relation to an
-                 assertion of X. It is asserted of R as a whole only if 𝒜 is
+                 assertions of R, each of which X is shown to supply under
+                 the stated conditions. It is asserted of R as a whole only
+                 if 𝒜 is
                  all of R. Coverage of 𝒜 does not establish coverage of the
                  construction, of its other properties or of its uses.
       With A6:   Related(R, X) is decided by A6. Equiv_C(R, S_X), for a
@@ -887,8 +892,8 @@ axioms:
           the distance from (A) in terms of the distance from (B).
         explanation: |
           The relation is named as an equivalence, with the condition under
-          which it holds, and the text says where the two part ways and
-          supplies the argument that the earlier wording skipped. (The
+          which it holds. For the estimated matrix the text does not rely on
+          that equivalence: it cites the bound that justifies testing (B). (The
           example is constructed for this axiom.)
 
 theorems:
@@ -969,13 +974,17 @@ theorems:
       as new. A6 and A7, applied to the index and then to each result stated
       with it, settle both.
 
-      Where. The comparison of the two indices stands where the manuscript's
-      index is defined. The comparison of a result stands at the statement
-      of that result (A6, duty 3). In both places it is in the introducing
-      sentence or in a remark that follows, and not in the body of the
-      environment (A1).
+      Where. When the source is related under A6 to what the definition of
+      the index states, the comparison of the two indices stands at that
+      definition. Otherwise it stands, with any relation between the indices
+      that is needed to explain it, at the statement of the related result.
+      The comparison of a result stands at the statement of that result (A6,
+      duty 3). In each place it is in the introducing sentence or in a remark
+      that follows, and not in the body of the environment (A1).
 
-      What. The comparison gives:
+      What. At each result, the manuscript says what the source supplies for
+      that result and how the terms map, and applies A6 and A7 there. For
+      the comparison of the indices, it gives:
       (1) the source, with a locator, and what it has (A6, duty 3): its
       index and the case it treats;
       (2) the relation between the two indices, in the wording A7 (duty 1)
@@ -989,8 +998,10 @@ theorems:
       (4) what the manuscript adds (A6, duty 3).
 
       Two limits.
-      First, the manuscript does not claim the index, or any assertion about
-      it, to the extent that a source already has it (A6, duty 4). A
+      First, A6 (duty 4) applies to every claim about the index: a formula
+      or a statement that a source has is attributed to it, and what a
+      source states is distinguished from what it proves, so that a first
+      proof of a statement a source only states may be claimed as that. A
       difference between the indices, an extension, a proof or a use that
       the manuscript does claim is named, and it is claimed only as A6
       allows after comparison with every related source. The relation of the
@@ -1029,11 +1040,16 @@ theorems:
       source with an index I_X on the cases C_X ≠ C_M, such that
       Related(R, X) (A6) for some result R of M that states I_M or an
       assertion about it.
-      Place:    the comparison of I_M with I_X stands at the definition of
-                I_M; the comparison of a result R stands at the statement of
-                R; in both, in the introducing sentence or a following
-                remark, outside the body of the environment.  [A6 Citing; A1]
-      Content:  (1) X with a locator, I_X and C_X;             [A6 Citing]
+      Place:    if Related holds for what the definition of I_M states, the
+                comparison of I_M with I_X stands at that definition;
+                otherwise at the statement of the related result. The
+                comparison of a result R stands at the statement of R. In
+                each, in the introducing sentence or a following remark,
+                outside the body of the environment.         [A6 Citing; A1]
+      Content:  at each result R, what X supplies for R and the map of
+                terms, with A6 and A7 applied there. For the comparison of
+                the indices:
+                (1) X with a locator, I_X and C_X;             [A6 Citing]
                 (2) the relation of I_M to I_X as established, in wording
                     that A7 (Naming) allows, with its conditions and its
                     argument. Same, Equiv_C, agreement on a stated set, and
@@ -1043,8 +1059,10 @@ theorems:
                     and (4) need it;
                 (4) what M adds.                               [A6 Citing]
       Limits:
-        Novelty:   M claims I_M, or an assertion about it, only to the extent
-                   that no related source has it. A claimed difference,
+        Novelty:   A6 (Novelty) applies to every claim about I_M: what a
+                   related source has is attributed to it, and what it
+                   states is distinguished from what it proves. A claimed
+                   difference,
                    extension, proof or use is named, and is in
                    Contributions(M) only as A6 (Novelty) allows over every
                    related source. The relation of C_X and C_M identifies
