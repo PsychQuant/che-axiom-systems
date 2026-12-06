@@ -496,3 +496,190 @@ rules:
         explanation: |
           "Presents" and "displayed" are neutral.
           Alternative: "As shown in Table 1..." is also acceptable.
+
+  # ========================================
+  # HEADING RULES (derived from A1, A9)
+  # ========================================
+
+  - id: "R_H1_heading_hierarchy"
+    name: "Heading Hierarchy"
+    one_liner: "A lower heading level subdivides the level above it, and headings at one level name the same kind of section"
+    derives_from: ["A1_clarity", "A9_parallel_structure"]
+
+    statement_natural: |
+      From the source. APA Style has five levels of heading. Level 1 is the
+      main level, and each lower level is a subheading of the level above it.
+      Use only as many levels as the paper needs to tell its sections apart,
+      and use them in order: Level 1 alone, Levels 1 and 2, Levels 1 to 3.
+      Do not put a single subsection heading under a section. Do not label
+      headings with numbers or letters. Do not use an "Introduction" heading;
+      the paper title acts as the Level 1 heading of the opening section.
+
+      Format, from the same source. Every level is bold and in title case.
+      Level 1 is centered. Level 2 is flush left. Level 3 is flush left and
+      italic. Levels 4 and 5 are indented and end with a period, and the text
+      begins on the same line; Level 5 is italic.
+
+      Derived, not stated word for word by the source. Because a lower level
+      subdivides the level above it, headings that share a parent are parts
+      of one whole. They should therefore name the same kind of unit (all
+      research questions, or all analyses, or all measures), and a reader
+      should be able to say what the parent is from its children.
+
+    statement_formal: |
+      Level(h) ∈ {1, 2, 3, 4, 5}
+      Level(h) = n + 1 → ∃p: Level(p) = n ∧ Subsection(h, p)
+      UsedLevels(paper) = {1, …, k} for some k ≤ 5        (no level skipped)
+      ∀p: |Children(p)| ≠ 1
+      ∀h: ¬Numbered(h) ∧ ¬Lettered(h)
+      ¬∃h: Text(h) = "Introduction"
+      ∀h: Bold(h) ∧ TitleCase(h)
+      Level(h) = 1 → Centered(h);  Level(h) ∈ {2, 3} → FlushLeft(h)
+      Level(h) ∈ {4, 5} → Indented(h) ∧ EndsWithPeriod(h) ∧ TextOnSameLine(h)
+      Level(h) ∈ {3, 5} ↔ Italic(h)
+      Derived: Parent(h₁) = Parent(h₂) → Kind(h₁) = Kind(h₂)
+
+    rationale: |
+      Source: APA Style, "Headings",
+      https://apastyle.apa.org/style-grammar-guidelines/paper-format/headings
+      (read 2026-12-06). The page cites the Publication Manual (7th ed.),
+      Sections 2.26 and 2.27; this rule was written from the web page, and
+      the manual sections were not consulted.
+
+      A heading level is a claim about structure. If seven sections sit at
+      one level, the reader is told they are seven parallel things; if three
+      of them answer one question and three answer another, the levels hide
+      that. The derived clause follows from the source's definition of a
+      subheading together with A9 (parallel structure).
+
+    violations:
+      - description: "Flat list that hides the grouping"
+        content: |
+          Results                              (Level 1)
+            Factor Structure                   (Level 2)
+            Measurement Invariance             (Level 2)
+            Latent Correlations                (Level 2)
+            Structural Paths                   (Level 2)
+            Moderation by Group                (Level 2)
+        explanation: |
+          The first two sections evaluate the measures; the last three
+          estimate associations. Five headings at one level present them as
+          five parallel things, so the reader cannot see which analyses
+          belong together.
+
+      - description: "A single subsection, and numbered headings"
+        content: |
+          3. Results                           (Level 1)
+            3.1 Regression Analysis            (Level 2)
+        explanation: |
+          A section with one subsection is not divided. APA headings are not
+          numbered or lettered.
+
+      - description: "A skipped level"
+        content: |
+          Method                               (Level 1)
+            Participants                       (Level 3 format)
+        explanation: |
+          Levels are used in order. A subsection of a Level 1 heading takes
+          the Level 2 format.
+
+    compliant:
+      - description: "Levels that carry the grouping"
+        content: |
+          Results                              (Level 1)
+            Measurement Models                 (Level 2)
+              Factor Structure                 (Level 3)
+              Measurement Invariance           (Level 3)
+            Associations Between X and Y       (Level 2)
+              Latent Correlations              (Level 3)
+              Structural Paths                 (Level 3)
+              Moderation by Group              (Level 3)
+        explanation: |
+          Level 2 names the questions the Results answer; Level 3 names the
+          analyses under each question. Each parent has at least two
+          children, and the children of one parent are the same kind of unit.
+
+  # ========================================
+  # PUNCTUATION RULES (derived from A1)
+  # ========================================
+
+  - id: "R_M1_punctuation_detours"
+    name: "Punctuation Detours"
+    one_liner: "Do not overuse dashes and parentheses; what the reader needs goes in the sentence"
+    derives_from: ["A1_clarity"]
+
+    statement_natural: |
+      From the source. Punctuation tells readers where to pause (comma,
+      semicolon, colon), stop (period, question mark), or take a detour
+      (dash, parentheses, square brackets). Neither overuse nor underuse any
+      kind of punctuation mark. When the punctuation within a sentence makes
+      it hard to read, reword the sentence or split it into shorter
+      sentences.
+
+      Derived, not stated word for word by the source. Dashes and
+      parentheses send the reader on a detour. Information the reader needs
+      in order to follow the claim, such as the test that was used, a
+      definition, or a condition, belongs in the sentence as a clause or in
+      a sentence of its own, not inside parentheses.
+
+      Outside this rule. It does not govern parentheses with a conventional
+      use: in-text citations, statistics, the introduction of an
+      abbreviation, and callouts to tables and figures.
+
+    statement_formal: |
+      ∀mark ∈ {dash, parentheses, square brackets}: ¬Overused(mark) ∧ ¬Underused(mark)
+      HardToRead(sentence, punctuation) → Reword(sentence) ∨ Split(sentence)
+      Derived: NeededToFollowClaim(x) ∧ ¬ConventionalParenthetical(x)
+               → InSentence(x) ∧ ¬InParentheses(x)
+      ConventionalParenthetical = {citation, statistic, abbreviation, table or figure callout}
+
+    rationale: |
+      Source: APA Style, "Punctuation",
+      https://apastyle.apa.org/style-grammar-guidelines/punctuation
+      (read 2026-12-06). The page cites the Publication Manual (7th ed.),
+      Chapter 6. The web page presents only part of that chapter. The
+      manual's own list of the uses of parentheses (Section 6.8) was not
+      consulted, so this rule does not restate it.
+
+      The derived clause follows from two statements on the page: that
+      parentheses are a detour, and that no mark should be overused. A
+      reader can skip a detour, so a detour is the wrong place for
+      something the argument depends on. Directness is part of A1 (clarity).
+
+      Relation to the existing em-dash rule (transformation_rules.yaml,
+      ai_feel_reduction): that rule lists parentheses among the ways to
+      replace an em-dash aside. It still holds for a true aside. This rule
+      adds that neither mark is the place for content the reader needs.
+
+    violations:
+      - description: "Method placed in parentheses"
+        content: |
+          We compared the two coefficients (Wald test, Holm adjustment).
+        explanation: |
+          The test and the adjustment are how the comparison was made. The
+          reader needs them to evaluate the result, and the parentheses
+          present them as an aside.
+
+      - description: "Stacked detours"
+        content: |
+          The scale (developed in 2010 and revised twice) was given (with
+          permission) to all caregivers (mothers and fathers).
+        explanation: |
+          Three parenthetical asides in one sentence make it hard to read.
+          The source's remedy is to reword or split the sentence.
+
+    compliant:
+      - description: "Method stated in the sentence"
+        content: |
+          We compared the two coefficients with a Wald test and adjusted
+          the p values with the Holm method.
+        explanation: |
+          The information the reader needs is part of the sentence.
+
+      - description: "Conventional parentheses"
+        content: |
+          Scores were higher in the first group (M = 3.20, SD = 1.10) than
+          in the second (Smith, 2020).
+        explanation: |
+          Statistics and citations are conventional uses of parentheses and
+          are outside this rule.

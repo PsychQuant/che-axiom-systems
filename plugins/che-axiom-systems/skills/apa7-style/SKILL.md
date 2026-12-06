@@ -1,6 +1,6 @@
 ---
 name: apa7-style
-description: "APA 第七版的寫作與引用規範。寫學術稿件或審稿時使用——in-text citation 與參考文獻格式（含中文稿件用 biblatex-apa-zh 排出全形括號、等人、與）、各段落該用什麼時態、主動被動語態、first person 能不能用、singular they、去冗詞、person-first 用語、避免擬人化（表格不會 show）。Use when writing or reviewing scholarly manuscripts under APA 7th: citation format, tense per section, voice, bias-free language, and conciseness rules."
+description: "APA 第七版的寫作與引用規範。寫學術稿件或審稿時使用——in-text citation 與參考文獻格式（含中文稿件用 biblatex-apa-zh 排出全形括號、等人、與）、各段落該用什麼時態、主動被動語態、first person 能不能用、singular they、去冗詞、person-first 用語、避免擬人化（表格不會 show）、標題該分幾層與各層代表什麼、括號裡的說明要不要改寫成句子。Use when writing or reviewing scholarly manuscripts under APA 7th: citation format, tense per section, voice, bias-free language, conciseness, heading levels, and punctuation."
 argument-hint: "[自然語言 | axiom-ID]（裸呼叫＝載入本域待命）"
 ---
 
@@ -32,6 +32,8 @@ Skill(skill="che-axiom-systems:axiom-based", args="apa7-style: <查詢>")
 | `R_P2_singular_they` | 未指名的個人用 they |
 | `R_B1_people_first` | 人在前、狀況在後 |
 | `R_A2_table_references` | 表格是 present／display，不是 show／demonstrate |
+| `R_H1_heading_hierarchy` | 下一層標題是上一層的小節，同一層的標題是同一種東西 |
+| `R_M1_punctuation_detours` | 破折號與括號不要過度使用，讀者需要的內容寫進句子 |
 | `A6_replicability` | 量化研究必須可複製 |
 | `T1_mixed_methods_dual_standards` | 混合方法須同時滿足量化與質性標準 |
 | 〈Citation Commands〉 | in-text citation 的各種形式與特殊指令 |
@@ -41,7 +43,7 @@ Skill(skill="che-axiom-systems:axiom-based", args="apa7-style: <查詢>")
 ### 涵蓋（數字由 CI 重算，勿手改）
 
 - `01_core_axioms/writing_style.yaml` · id · 篩選 `-` — 共 **15** 條，上表 **6** 條，未列 **9** 條
-- `01_core_axioms/writing_guidelines.yaml` · id · 篩選 `-` — 共 **15** 條，上表 **4** 條，未列 **11** 條
+- `01_core_axioms/writing_guidelines.yaml` · id · 篩選 `-` — 共 **17** 條，上表 **6** 條，未列 **11** 條
 - `01_core_axioms/jars_standards.yaml` · id · 篩選 `-` — 共 **11** 條，上表 **2** 條，未列 **9** 條
 - `03_citation_system/apa_citation_guide.md` · h2 · 篩選 `-` — 共 **13** 條，上表 **3** 條，未列 **10** 條
 
