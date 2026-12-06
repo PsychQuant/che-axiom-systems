@@ -27,7 +27,7 @@
             技術細節, 太技術, technical detail, 條件放後面, conditions later, 開頭太技術]
 - domain: apa7-style
   aliases: [APA, apa7, APA格式]
-  keywords: [引用格式, citation, 參考文獻, reference, in-text citation, DOI, 期刊格式, 學術格式規範, biblatex-apa-zh, 中文引用, 全形括號]
+  keywords: [引用格式, citation, 參考文獻, reference, in-text citation, DOI, 期刊格式, 學術格式規範, biblatex-apa-zh, 中文引用, 全形括號, 標題階層, heading levels, 標點, punctuation, 括號, parentheses]
 - domain: asbe
   aliases: [ASBE, asbe方法論]
   keywords: [公理化方法, axiomatic specification, 範例錨定, 雙層表達, bootstrap, 公理 schema, specification by example]
