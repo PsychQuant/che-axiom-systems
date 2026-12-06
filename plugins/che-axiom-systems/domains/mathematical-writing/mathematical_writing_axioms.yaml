@@ -55,6 +55,12 @@ primitives:
       whose span contains it. A range reference covers whatever currently lies
       between its endpoints, so a statement can enter or leave a citation set
       without any reference to it being edited.
+  - term: "Framing"
+    intuition: |
+      What a piece of mathematics is presented as in a text: the kind of
+      object it is (a condition, a quantity, an estimator, a procedure), the
+      question it is introduced to answer, and the use the text goes on to
+      make of it. Two texts can frame equivalent mathematics differently.
 
 axioms:
   - id: "A1_altitude_placement"
@@ -706,6 +712,172 @@ axioms:
           it is not cited in place of a proof. What is claimed is the proved
           statement, not the formula. (All four examples are constructed for
           this axiom.)
+
+  - id: "A7_equivalence_is_not_identity"
+    name: "Equivalent is not the same: a comparison names the relation it has established"
+    one_liner: "When two statements, conditions or constructions are compared, the text says which relation holds between them (the same, equivalent under stated conditions, a special case, one implying the other) and how their framings differ; equivalence is never written as sameness, and what one text is said to cover of another is limited to the assertions for which a relation was established."
+
+    statement_natural: |
+      Two pieces of mathematics can be equivalent and still be different
+      things. Two rows u and v are proportional exactly when every 2×2 minor
+      of the matrix they form vanishes, and exactly when the sine of the
+      angle between them is zero. A criterion stated with the minors and a
+      distance defined as that sine agree on when the one holds and the other
+      vanishes, and they are not the same object: the first is a condition,
+      true or false; the second is a quantity, with values away from zero
+      about which the condition says nothing. Three duties follow whenever a
+      text compares two statements, conditions or constructions, whether both
+      are its own or one comes from a source.
+
+      (1) Name the relation. The comparison uses the word for the relation
+      that has been established, and no stronger one. "The same", "is",
+      "coincides with" and "identical" are for two things that, once put in
+      the same terms (A6, duty 2), are about the same objects, quantify in
+      the same way and assert the same thing. "Equivalent" is for two
+      statements each of which follows from the other; the text says under
+      which conditions, and gives or cites the argument. "A special case",
+      "implies" and "contains" are used in the direction that was shown. When
+      the relation was checked only in part (the two agree where one of them
+      vanishes; they agree in one model), the text says which part.
+
+      (2) Say how the framings differ. Equivalent mathematics can be framed
+      differently: as a different kind of object, in answer to a different
+      question, for a different use in what follows. When the framings
+      differ, the comparison says so in a sentence. A reader told only
+      "equivalent" takes the two to be interchangeable, and they are
+      interchangeable only in the assertions the equivalence is about.
+
+      (3) Limit what is said to be covered. A sentence saying that one text
+      "already has", "covers" or "contains" what another does is a claim
+      about particular assertions. It is made for the assertions for which a
+      relation under (1) was established, and it names them. It is not
+      extended to the construction as a whole, to its other properties, or to
+      what is done with it.
+
+      This axiom does not weaken A6. A source with an equivalent statement is
+      a related source: it is cited at the statement, with what it has and
+      how the terms map. What this axiom governs is the wording of the
+      relation. A difference of framing is stated as a difference of framing;
+      whether anything in it may be claimed as a contribution is decided by
+      A6 (duty 4).
+
+    statement_formal: |
+      Let S, S′ be statements, conditions or constructions, and τ a map of
+      terms (A6).
+        Same(S, S′)      ⇔  after τ, S and S′ are about the same objects,
+                            have the same quantifiers and assert the same.
+        Equiv_C(S, S′)   ⇔  under the conditions C, S ⇒ S′ and S′ ⇒ S.
+        Frame(S)         =  (the kind of object S is presented as, the
+                            question it answers, its use in the text).
+      Naming:    a text writes that S and S′ are the same only if
+                 Same(S, S′). If what is established is Equiv_C(S, S′), it
+                 writes "equivalent", states C, and gives or cites the
+                 argument. If only S ⇒ S′, or S is a special case of S′, it
+                 says that, in that direction. If the relation was checked
+                 only on a part (where one vanishes, in one model), it says
+                 which part.
+                 Equiv_C(S, S′)  ⇏  Same(S, S′).
+      Framing:   Equiv_C(S, S′) ∧ Frame(S) ≠ Frame(S′)  ⇒  the comparison
+                 states the difference of framing.
+      Coverage:  "X has R" or "X covers R" is asserted for a named set 𝒜 of
+                 assertions of R, each standing in a named relation to an
+                 assertion of X. It is asserted of R as a whole only if 𝒜 is
+                 all of R.
+      With A6:   Equiv_C(R, X)  ⇒  Related(R, X); the duties of A6 are
+                 unchanged.
+
+    rationale: |
+      Equivalence is established for particular assertions and is then
+      remembered as sameness. Once two things are called the same, whatever
+      is true of one is carried over to the other without being checked: the
+      properties that were never compared, the uses the other text never
+      made, the cases outside the conditions under which the equivalence
+      holds. The error costs in both settings where it occurs. An author who
+      writes "the same" of a source gives up, in one word, whatever the
+      manuscript's construction has that the source's does not, and the
+      reader takes the author's word for it. An author who writes "the same"
+      of two of their own formulations invites the reader to substitute one
+      for the other where only one of them is defined or useful. The remedy
+      costs a sentence: the name of the relation, its conditions, and what
+      differs in the framing.
+      The relation words in duty (1) are not a closed list. They are the ones
+      the occasion and the examples needed; the duty is that the word used
+      matches what was shown.
+      Occasion (2026-12-06): in a comparison of a manuscript with two
+      published papers, drawn up for the manuscript's author, a construction
+      of the manuscript and a construction of one paper were entered as "the
+      same construction", and a result of the manuscript as "already
+      covered", on the ground that the two vanish in the same cases and that
+      one expression occurs as a factor of the other; a condition of the
+      second paper, equivalent to that vanishing, was entered as the same
+      condition. The author's correction was that equivalent things are not
+      thereby the same thing, and that the manuscript frames its object
+      differently. The comparison was a working note, not the manuscript.
+      The rule is recorded because the same sentences, carried into a
+      manuscript, would have told its readers that the manuscript's
+      construction was the source's.
+
+    violations:
+      - description: "Agreement on where two things vanish is reported as the same construction, and a whole theorem as already known"
+        content: |
+          Remark 2. The distance d(u, v) = |sin ∠(u, v)| of Definition 1 is
+          the same construction as the criterion of [source] (Proposition
+          [number]), so Theorem 1 is already in [source].
+        explanation: |
+          [Source] proves that two rows are proportional exactly when all
+          2×2 minors of the matrix they form vanish. Definition 1 assigns a
+          number to every pair of rows, and that number is zero exactly when
+          the rows are proportional. What has been established is that the
+          criterion holds exactly where d vanishes. "The same construction"
+          names a stronger relation than that (duty 1). Nothing says that one
+          is a condition and the other a quantity the manuscript uses for its
+          values away from zero (duty 2). "Theorem 1 is already in [source]"
+          extends the relation to every assertion of the theorem, including
+          those about pairs with d > 0 (duty 3). (The example is constructed
+          for this axiom; it is not taken from a manuscript.)
+      - description: "Two formulations in the same manuscript are called the same, and one is then used where only the other was justified"
+        content: |
+          Condition (B) is the same as condition (A). In Section 5 we
+          therefore test (B) on the estimated matrix.
+        explanation: |
+          (A) and (B) are equivalent for a matrix of the model. An estimated
+          matrix satisfies neither exactly, and how far it is from each is a
+          different quantity. "The same" hides that the equivalence was shown
+          under a condition the estimated matrix does not meet (duty 1), so
+          the step to Section 5 looks free when it needs an argument. (The
+          example is constructed for this axiom.)
+
+    compliant:
+      - description: "The relation is named with its argument, the framings are distinguished, and coverage is limited to the assertion that was compared"
+        content: |
+          For two rows u and v, d(u, v) = 0 exactly when all 2×2 minors of
+          the matrix with rows u and v vanish: by Lagrange's identity the sum
+          of the squared minors is |u|²|v|² − (u·v)², which is
+          |u|²|v|² d(u, v)². The vanishing of the minors is the criterion of
+          [source] (Proposition [number]). So part (a) of Theorem 1, which
+          says when d vanishes, is equivalent to that proposition and is
+          attributed to it. [Source] uses the criterion to decide whether two
+          rows are proportional. We use d as a distance: parts (b) and (c)
+          concern its values when the rows are not proportional, which the
+          criterion does not address.
+        explanation: |
+          "Equivalent" is the relation that was shown, the argument is given,
+          and the source is cited at the statement with what it has (A6). One
+          sentence says how the framings differ: a criterion there, a
+          distance here. What is attributed to the source is part (a), named
+          as such; nothing beyond it is said to be covered. (The example is
+          constructed for this axiom.)
+      - description: "Two formulations of the manuscript are related with the condition under which they agree"
+        content: |
+          For a matrix of the model, (A) holds if and only if (B) holds
+          (Lemma 3). The two are not interchangeable for an estimated
+          matrix: Section 5 tests (B), and Lemma 6 bounds the distance from
+          (A) in terms of the distance from (B).
+        explanation: |
+          The relation is named as an equivalence, with the condition under
+          which it holds, and the text says where the two part ways and
+          supplies the argument that the earlier wording skipped. (The
+          example is constructed for this axiom.)
 
 theorems:
   - id: "T1_negative_space_is_meta"

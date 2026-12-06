@@ -23,6 +23,7 @@ exposition).
 | `A4_reading_order_dependence` | Dependence runs backward in reading order | A statement may lean only on what precedes it; a pointer ahead may say where, never use what. |
 | `A5_motivated_by_prefix` | Each element is called for by what precedes it | An article is read in order, not checked item by item: a concrete example, a definition or a result arrives only after the reader holds the question it answers. |
 | `A6_prior_result_attribution` | A result already in the literature is cited, not claimed as new | Before a result is presented as the manuscript's own, the literature is searched for it; a source that has the result, a part of it, a short step to it, or a statement of it without proof is cited at the statement with what it has; the manuscript claims only what goes beyond every source found, and never cites an unproved source in place of a proof. |
+| `A7_equivalence_is_not_identity` | Equivalent is not the same: a comparison names the relation it has established | When two statements, conditions or constructions are compared, the text says which relation holds between them (the same, equivalent under stated conditions, a special case, one implying the other) and how their framings differ; equivalence is never written as sameness, and what one text is said to cover of another is limited to the assertions for which a relation was established. |
 
 ## Theorems
 
