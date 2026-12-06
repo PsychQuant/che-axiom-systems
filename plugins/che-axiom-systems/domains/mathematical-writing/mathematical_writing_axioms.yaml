@@ -719,9 +719,9 @@ axioms:
 
     statement_natural: |
       Two pieces of mathematics can be equivalent and still be different
-      things. Two rows u and v are proportional exactly when every 2×2 minor
-      of the matrix they form vanishes, and exactly when the sine of the
-      angle between them is zero. A criterion stated with the minors and a
+      things. Two nonzero rows u and v are proportional exactly when every
+      2×2 minor of the matrix they form vanishes, and exactly when the sine
+      of the angle between them is zero. A criterion stated with the minors and a
       distance defined as that sine agree on when the one holds and the other
       vanishes, and they are not the same object: the first is a condition,
       true or false; the second is a quantity, with values away from zero
@@ -735,8 +735,11 @@ axioms:
       the same terms (A6, duty 2), are about the same objects, quantify in
       the same way and assert the same thing. "Equivalent" is for two
       statements each of which follows from the other; the text says under
-      which conditions, and gives or cites the argument. "A special case",
-      "implies" and "contains" are used in the direction that was shown. When
+      which conditions, and gives or cites the argument; "if and only if"
+      says the same. For two constructions, the relation is stated between
+      named assertions about them, such as that each vanishes. "A special
+      case", "implies" and "contains" are used in the direction that was
+      shown. When
       the relation was checked only in part (the two agree where one of them
       vanishes; they agree in one model), the text says which part.
 
@@ -750,14 +753,17 @@ axioms:
       (3) Limit what is said to be covered. A sentence saying that one text
       "already has", "covers" or "contains" what another does is a claim
       about particular assertions. It is made for the assertions for which a
-      relation under (1) was established, and it names them. It is not
-      extended to the construction as a whole, to its other properties, or to
-      what is done with it.
+      relation under (1) was established, and it names them. It extends to a
+      whole result only when every assertion of the result is shown to be
+      covered. Coverage of some assertions does not by itself establish
+      coverage of the construction, of its other properties, or of what is
+      done with it.
 
-      This axiom does not weaken A6. A source with an equivalent statement is
-      a related source: it is cited at the statement, with what it has and
-      how the terms map. What this axiom governs is the wording of the
-      relation. A difference of framing is stated as a difference of framing;
+      This axiom does not weaken A6. Whether a source with an equivalent
+      statement is a related source is decided by A6, including its rule for
+      a relation that is not settled; when it is related, it is cited at the
+      statement, with what it has and how the terms map. What this axiom
+      governs is the wording of the relation. A difference of framing is stated as a difference of framing;
       whether anything in it may be claimed as a contribution is decided by
       A6 (duty 4).
 
@@ -766,25 +772,29 @@ axioms:
       terms (A6).
         Same(S, S′)      ⇔  after τ, S and S′ are about the same objects,
                             have the same quantifiers and assert the same.
-        Equiv_C(S, S′)   ⇔  under the conditions C, S ⇒ S′ and S′ ⇒ S.
+        Equiv_C(S, S′)   ⇔  under the conditions C, S ⇒ S′ and S′ ⇒ S. For
+                            constructions, ⇒ is between stated assertions
+                            about them.
         Frame(S)         =  (the kind of object S is presented as, the
                             question it answers, its use in the text).
       Naming:    a text writes that S and S′ are the same only if
                  Same(S, S′). If what is established is Equiv_C(S, S′), it
-                 writes "equivalent", states C, and gives or cites the
-                 argument. If only S ⇒ S′, or S is a special case of S′, it
+                 says so (for instance "equivalent", "if and only if"),
+                 states C, and gives or cites the argument. If only S ⇒ S′, or S is a special case of S′, it
                  says that, in that direction. If the relation was checked
                  only on a part (where one vanishes, in one model), it says
                  which part.
                  Equiv_C(S, S′)  ⇏  Same(S, S′).
-      Framing:   Equiv_C(S, S′) ∧ Frame(S) ≠ Frame(S′)  ⇒  the comparison
-                 states the difference of framing.
+      Framing:   the text compares S and S′  ∧  Frame(S) ≠ Frame(S′)  ⇒  the
+                 comparison states the difference of framing.
       Coverage:  "X has R" or "X covers R" is asserted for a named set 𝒜 of
                  assertions of R, each standing in a named relation to an
                  assertion of X. It is asserted of R as a whole only if 𝒜 is
-                 all of R.
-      With A6:   Equiv_C(R, X)  ⇒  Related(R, X); the duties of A6 are
-                 unchanged.
+                 all of R. Coverage of 𝒜 does not establish coverage of the
+                 construction, of its other properties or of its uses.
+      With A6:   Related(R, X) is decided by A6. Equiv_C(R, S_X), for a
+                 statement S_X of X, is reported with C and does not by
+                 itself decide it. The duties of A6 are unchanged.
 
     rationale: |
       Equivalence is established for particular assertions and is then
@@ -826,8 +836,8 @@ axioms:
         explanation: |
           [Source] proves that two rows are proportional exactly when all
           2×2 minors of the matrix they form vanish. Definition 1 assigns a
-          number to every pair of rows, and that number is zero exactly when
-          the rows are proportional. What has been established is that the
+          number to every pair of nonzero rows, and that number is zero
+          exactly when the rows are proportional. What has been established is that the
           criterion holds exactly where d vanishes. "The same construction"
           names a stronger relation than that (duty 1). Nothing says that one
           is a condition and the other a quantity the manuscript uses for its
@@ -841,18 +851,20 @@ axioms:
           therefore test (B) on the estimated matrix.
         explanation: |
           (A) and (B) are equivalent for a matrix of the model. An estimated
-          matrix satisfies neither exactly, and how far it is from each is a
-          different quantity. "The same" hides that the equivalence was shown
-          under a condition the estimated matrix does not meet (duty 1), so
-          the step to Section 5 looks free when it needs an argument. (The
+          matrix need not satisfy the model's assumptions, and how far it is
+          from (A) and how far from (B) are different quantities. "The same"
+          hides that the equivalence was shown under a condition the
+          estimated matrix need not meet (duty 1), so the step to Section 5
+          looks free when it needs an argument. (The
           example is constructed for this axiom.)
 
     compliant:
       - description: "The relation is named with its argument, the framings are distinguished, and coverage is limited to the assertion that was compared"
         content: |
-          For two rows u and v, d(u, v) = 0 exactly when all 2×2 minors of
-          the matrix with rows u and v vanish: by Lagrange's identity the sum
-          of the squared minors is |u|²|v|² − (u·v)², which is
+          For two nonzero rows u and v, d(u, v) = 0 exactly when all 2×2
+          minors of
+          the matrix with rows u and v vanish: by Lagrange's identity the
+          sum of the squared minors is |u|²|v|² − (u·v)², which is
           |u|²|v|² d(u, v)². The vanishing of the minors is the criterion of
           [source] (Proposition [number]). So part (a) of Theorem 1, which
           says when d vanishes, is equivalent to that proposition and is
@@ -870,9 +882,9 @@ axioms:
       - description: "Two formulations of the manuscript are related with the condition under which they agree"
         content: |
           For a matrix of the model, (A) holds if and only if (B) holds
-          (Lemma 3). The two are not interchangeable for an estimated
-          matrix: Section 5 tests (B), and Lemma 6 bounds the distance from
-          (A) in terms of the distance from (B).
+          (Lemma 3). This equivalence does not justify interchanging the two
+          for an estimated matrix: Section 5 tests (B), and Lemma 6 bounds
+          the distance from (A) in terms of the distance from (B).
         explanation: |
           The relation is named as an equivalence, with the condition under
           which it holds, and the text says where the two part ways and
@@ -940,3 +952,221 @@ theorems:
           property of the hypothesis. The witness loses nothing by moving — it is
           still displayed in full, one paragraph later — and the reader is no
           longer asked to hold an assertion and its limitation in the same breath.
+
+  - id: "T2_shared_index_different_case"
+    name: "A related index in a source that treats a different case: compare at the statement, attribute what the source has, claim what A6 allows"
+    derives_from: ["A6_prior_result_attribution", "A7_equivalence_is_not_identity"]
+
+    statement_natural: |
+      A manuscript builds its analysis on an index: a quantity, a score, a
+      distance or a criterion computed from the data or from the model. The
+      search of A6 (duty 1) finds a source that has a related index, or
+      results about one, in a case that is not the manuscript's: a smaller
+      case, which the manuscript's case contains; a larger one, which
+      contains the manuscript's; or one that neither contains it nor is
+      contained in it. The relation between the two indices does not by
+      itself settle what the source covers, or what the manuscript may claim
+      as new. A6 and A7, applied to the index and then to each result stated
+      with it, settle both.
+
+      Where. The comparison of the two indices stands where the manuscript's
+      index is defined. The comparison of a result stands at the statement
+      of that result (A6, duty 3). In both places it is in the introducing
+      sentence or in a remark that follows, and not in the body of the
+      environment (A1).
+
+      What. The comparison gives:
+      (1) the source, with a locator, and what it has (A6, duty 3): its
+      index and the case it treats;
+      (2) the relation between the two indices, in the wording A7 (duty 1)
+      allows for what was established, with its conditions and its argument.
+      For instance: the same; equivalent under stated conditions; agreeing
+      on a stated set, such as where one of them vanishes; of the same form,
+      with the difference stated;
+      (3) the relation between the two cases, as far as it is needed to say
+      what the source has and what the manuscript adds: the source's case is
+      contained in the manuscript's, contains it, or neither;
+      (4) what the manuscript adds (A6, duty 3).
+
+      Two limits.
+      First, the manuscript does not claim the index, or any assertion about
+      it, to the extent that a source already has it (A6, duty 4). A
+      difference between the indices, an extension, a proof or a use that
+      the manuscript does claim is named, and it is claimed only as A6
+      allows after comparison with every related source. The relation of the
+      cases shows what has to be compared; it does not decide what is new.
+      Second, the manuscript says that the source covers, or already
+      contains, an assertion of the manuscript only for assertions it names
+      and for which it has established that the source supplies them.
+      Coverage is not inferred from the comparison of the indices alone (A7,
+      duty 3). Its absence is not inferred from that comparison either: when
+      the source does supply every assertion of the manuscript, the
+      manuscript says so.
+
+      How (4) reads in the three relations of the cases.
+      The source's case is smaller. The manuscript attributes to the source
+      what the source has in its case, says what of the source's index or
+      argument does not carry over to the rest of the manuscript's case, and
+      may claim the extension, subject to A6.
+      The source's case is larger. The manuscript names those of its
+      assertions that are instances of the source's results and attributes
+      them to the source. Where it relies on a result the source proves, it
+      checks the source's assumptions on the cases where it relies on it
+      (A6, duty 5), and it writes out any short step (A6, duty 4). What it
+      establishes in its own case that the source's results do not give may
+      be claimed, subject to A6.
+      Neither case contains the other. On the cases common to both, the
+      manuscript compares and attributes as in the rule for a larger case.
+      On the cases that only the manuscript treats, it says what the source
+      does not supply, and it may claim what it establishes there, subject
+      to A6.
+
+      The abstract and the list of contributions agree with what is written
+      at these places (A6, duty 3).
+
+    statement_formal: |
+      Let M be a manuscript with an index I_M on the cases C_M, and X a
+      source with an index I_X on the cases C_X ≠ C_M, such that
+      Related(R, X) (A6) for some result R of M that states I_M or an
+      assertion about it.
+      Place:    the comparison of I_M with I_X stands at the definition of
+                I_M; the comparison of a result R stands at the statement of
+                R; in both, in the introducing sentence or a following
+                remark, outside the body of the environment.  [A6 Citing; A1]
+      Content:  (1) X with a locator, I_X and C_X;             [A6 Citing]
+                (2) the relation of I_M to I_X as established, in wording
+                    that A7 (Naming) allows, with its conditions and its
+                    argument. Same, Equiv_C, agreement on a stated set, and
+                    the same form with a stated difference are instances,
+                    not a closed list;
+                (3) whether C_X ⊂ C_M, C_M ⊂ C_X, or neither, as far as (1)
+                    and (4) need it;
+                (4) what M adds.                               [A6 Citing]
+      Limits:
+        Novelty:   M claims I_M, or an assertion about it, only to the extent
+                   that no related source has it. A claimed difference,
+                   extension, proof or use is named, and is in
+                   Contributions(M) only as A6 (Novelty) allows over every
+                   related source. The relation of C_X and C_M identifies
+                   what is compared; it does not decide Contributions(M).
+        Coverage:  "X covers a" is asserted only for named assertions a of M
+                   for which M establishes that X supplies a. It is not
+                   inferred from (2) alone, and neither is its negation. If
+                   X supplies every assertion of M, M says so.
+                                                 [A7 Coverage; A6 Novelty]
+      By the relation of the cases:
+        C_X ⊂ C_M :  what X has on C_X is attributed to X; M says what of X
+                     does not carry over to C_M \ C_X; the extension may be
+                     in Contributions(M), subject to Novelty.
+        C_M ⊂ C_X :  the assertions of M that are instances of results of X
+                     are attributed to X; where M invokes a result that X
+                     proves, M checks the assumptions of X on the cases of
+                     that invocation [A6 Proof] and writes out any short step
+                     [A6 Novelty]; what M proves on C_M that the results of X
+                     do not give may be in Contributions(M), subject to
+                     Novelty.
+        neither   :  on C_X ∩ C_M, as for C_M ⊂ C_X; on C_M \ C_X, M says
+                     what X does not supply, and what M proves there may be
+                     in Contributions(M), subject to Novelty.
+      Agreement: the abstract and the list of contributions of M agree with
+                 the above.                                    [A6 Citing]
+      Derivation. Place, (1), (4), the attribution of instances, the check of
+      assumptions and Agreement are A6 (Citing, Novelty, Proof) applied to
+      I_M and to each result stated with it. (2) and Coverage are A7 (Naming,
+      Coverage); the naming of a claimed difference is A7 (Framing) with A6
+      (Novelty). (3) adds no duty: it is the part of "what X has" and of
+      "what M adds" that concerns the cases.
+
+    violations:
+      - description: "The manuscript writes itself off: a source that has the index in a smaller case is said to contain the work"
+        content: |
+          The gap criterion and Theorem 2 are already in [source]. Our
+          contribution is limited to the experiments of Section 5.
+        explanation: |
+          In this constructed example the manuscript uses γ_k, the gap
+          between the k-th and the (k+1)-th eigenvalue of a matrix, to decide
+          whether the data fall into k groups, and Theorem 2 treats every
+          k ≥ 2. [Source] has γ_2 and the statement for two groups only.
+          "Already in [source]" is asserted of the criterion and of the whole
+          theorem, while it was established that the source supplies only
+          the case k = 2 (the second limit). What the manuscript proves for
+          k ≥ 3 is given away. (The example is constructed for this theorem;
+          it is not taken from a manuscript.)
+      - description: "The index is presented as new, with no source at its definition"
+        content: |
+          We propose a new index, the gap γ_k between consecutive
+          eigenvalues, and show in Theorem 2 that it detects k groups.
+          Contributions: (i) a new index of group structure; (ii) Theorem 2.
+        explanation: |
+          [Source] has γ_2 and the statement for two groups. Nothing at the
+          definition names it (item 1). The index is claimed although the
+          source has it for k = 2, and Theorem 2 is claimed whole although
+          its case k = 2 is the source's (the first limit). The reader who
+          knows [source] now doubts the extension to k ≥ 3 as well, which is
+          the part that may be new. (Constructed example.)
+
+    compliant:
+      - description: "The source's case is smaller: what it has is attributed, what does not carry over is said, and only the extension is claimed"
+        content: |
+          For two groups, the gap between the second and the third
+          eigenvalue is the index of [source] (Section [number]), where it is
+          shown to be positive exactly when the two groups are separated. We
+          use the same expression at every position: γ_k is the gap between
+          the k-th and the (k+1)-th eigenvalue, and γ_2 is the index of
+          [source]. The argument of [source] rests on an eigenvector that
+          takes two values, which has no counterpart for three or more
+          groups. Theorem 2 gives the statement for every k ≥ 2. Its case
+          k = 2 is the result of [source]; the extension to k ≥ 3, by a
+          different argument, is ours, and so is the test of Section 4. To
+          our knowledge no earlier source has the statement for k ≥ 3.
+        explanation: |
+          The comparison stands at the definition and gives the four items:
+          the source with its locator, its index and its case (two groups);
+          the relation of the indices (the same expression, and the same
+          index at k = 2); the relation of the cases (the source's is
+          contained in the manuscript's); and what the manuscript adds. The
+          case k = 2 of the theorem is attributed, the claim is limited to
+          the extension and the test, and absence of an earlier source is
+          worded as the authors' knowledge (A6, duty 1). (Constructed
+          example.)
+      - description: "The source's case is larger: the instance is attributed, the assumption is checked where the source's result is used, and only what the source does not give is claimed"
+        content: |
+          [Source] (Theorem [number]) proves, for every weighted graph that
+          satisfies its condition (C), that γ_k, defined as here, is positive
+          exactly when the graph has k separated components. We consider
+          unweighted graphs in which every component has at least two
+          vertices; they satisfy (C) (Lemma 1). Theorem 3 is therefore the
+          case of that theorem for our graphs, and we attribute it to
+          [source]. The guarantee of [source] is for a number of vertices
+          tending to infinity. Our contribution is the test of Section 4,
+          which holds its level at a fixed number of vertices; to our
+          knowledge no earlier source gives one.
+        explanation: |
+          Every graph the manuscript treats is one the source treats, and the
+          manuscript says so. Theorem 3 is named as an instance and
+          attributed; the check of the source's assumption on the
+          manuscript's graphs is written out as Lemma 1; the index is said to
+          be the source's. What is claimed is the test, which the source's
+          result does not give. (Constructed example.)
+      - description: "Neither case contains the other: instances are attributed on the common cases, and what the source does not treat is said on the rest"
+        content: |
+          [Source] (Theorem [number]) proves, for every weighted graph that
+          satisfies its condition (C), that γ_k, defined as here, is positive
+          exactly when the graph has k separated components. Our graphs are
+          unweighted and may have components with a single vertex, which
+          violate (C); [source] treats weighted graphs, which we do not. So
+          neither setting contains the other. On unweighted graphs in which
+          every component has at least two vertices, (C) holds (Lemma 1), and
+          part (a) of Theorem 3 is the case of the theorem of [source] there;
+          we attribute it. Parts (b) and (c) concern graphs with
+          single-vertex components, which [source] does not treat. They, and
+          the test of Section 4, are our contributions; to our knowledge no
+          earlier source has them.
+        explanation: |
+          The manuscript says that the cases overlap without containment and
+          where they overlap. On the common cases it names part (a) as an
+          instance and attributes it, with the check of (C) as Lemma 1. On
+          the cases only it treats, it says what the source does not supply
+          and limits its claim to parts (b), (c) and the test. It does not
+          say that [source] covers Theorem 3, and it does not claim the
+          index. (Constructed example.)

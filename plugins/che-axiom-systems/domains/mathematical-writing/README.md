@@ -30,6 +30,7 @@ exposition).
 | ID | Derives from | One-liner |
 |----|--------------|-----------|
 | `T1_negative_space_is_meta` | `A1` | A claim that a hypothesis does *not* give a conclusion is meta-level — including its witness — so it belongs in a remark, not in the statement that assumes the hypothesis. |
+| `T2_shared_index_different_case` | `A6_prior_result_attribution`, `A7_equivalence_is_not_identity` | When a source has a related index for a different case, the manuscript compares the two at the definition of the index and at each result: the source and its case, the relation between the indices, the relation between the cases, and what it adds; it claims the index and its results only to the extent no source has them, and says the source covers an assertion only where it has shown that the source supplies it. |
 
 ## Growth path
 
