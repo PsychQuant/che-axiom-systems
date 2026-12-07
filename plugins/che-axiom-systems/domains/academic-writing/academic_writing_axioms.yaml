@@ -984,9 +984,12 @@ axioms:
             claims to cover and does not treat;
         (c) a wrong value, formula or result.
       "Directly" means as a fact about the work, with both (i) its location
-      (page, section, theorem or equation of the work) and (ii) the
-      evidence, shown in the article (the computation, a counterexample, the
-      passage). Without both, the sentence is an omission statement and
+      and (ii) the evidence, shown in the article (the computation, a
+      counterexample, the passage). The location is printed as
+      A9_cite_work_locator_when_needed allows: the number of the result,
+      equation, table or figure, or of the chapter or section of a book,
+      where the error lies; when it lies in no numbered unit, the passage is
+      quoted, with its page (A9's case (1)). Without both, the sentence is an omission statement and
       takes form (1) or (2). Stated directly or not, the predicates still
       describe the work and not its authors' conduct.
 
@@ -1009,7 +1012,9 @@ axioms:
         Error:         s states an error e of W with
                        kind(e) ∈ {miscitation, proof step or uncovered case,
                        wrong value or result} (closed) ∧ Loc(e) ∧ Evidence(e)
-                       shown in the article  ⟹  s ∉ Om;
+                       shown in the article, Loc(e) printed as A9 allows
+                       (numbered unit, or quoted passage with page)
+                       ⟹  s ∉ Om;
                        still Pred(s, W) ⊆ Content.
       Remedy — rewrite the form, keep the fact: Outside(W) in the rewritten
       sentence equals Outside(W) in the original.
@@ -1026,9 +1031,8 @@ axioms:
       wrong step or a wrong value has to be said plainly so that the reader
       can rely on the correction, and the location and the evidence are
       what make a plain statement fair.
-      Occasion (2026-12-08): the same review of a mathematical article that
-      occasioned this domain's amendment of principle 7, in the author's
-      words:
+      Occasion (2026-12-08): asked for by the author when this domain
+      became the parent of mathematical-writing, in his words:
         「aca writing的公理也有一個是降低攻擊性」
 
     violations:
@@ -1066,12 +1070,13 @@ axioms:
           then states what remains.
       - description: "A specific error stated directly, with location and evidence"
         content: |
-          Lemma 3 of Source R (p. 12) states its bound for all k ≥ 1, but
-          the proof treats only k ≥ 2. At k = 1 the bound fails: for n = 4
+          Lemma 3 of Source R states its bound for all k ≥ 1, but its
+          proof treats only k ≥ 2. At k = 1 the bound fails: for n = 4
           the left side equals 1/2 and the right side 1/4.
         explanation: |
           A case the proof claims to cover and does not treat, kind (b),
-          with its location and a computation shown. (All examples are
+          located by the lemma's number (A9's case (2), no page) and with a
+          computation shown. (All examples are
           constructed for this axiom.)
 
   - id: "A8_appendix_read_supplement_lookup"
@@ -1092,8 +1097,10 @@ axioms:
       article rests, consulted only to look up a detail or to repeat a
       computation, goes into supplementary material.
 
-      What goes into an appendix is a closed list (no fourth may be added
-      because it resembles one of these):
+      The test decides. The lists below apply it to the kinds of passage
+      that come up most often; they are applications, not a definition,
+      and a passage that fits none of them is placed by the test alone.
+      Passages that go into an appendix:
         (a) a proof or derivation of a result the article states;
         (b) a lemma, definition or construction that such a proof uses;
         (c) the specification of a procedure whose results the article
@@ -1101,8 +1108,7 @@ axioms:
             conditions, the sample sizes, the number of replications; an
             algorithm's steps), with the results that the article's claims
             cite.
-      What goes into supplementary material is a closed list (no fifth may
-      be added because it resembles one of these):
+      Passages that go into supplementary material:
         (1) program code and its documentation;
         (2) the steps and settings for reproducing a computation (software
             versions, random seeds, commands);
@@ -1110,7 +1116,7 @@ axioms:
             part its claims use;
         (4) data files.
 
-      Boundary cases, a closed list:
+      Boundary cases, each settled by the test:
         (i)   A table whose summary a claim uses: the summary (the rows or
               statistics the claim cites) is in the main text or an
               appendix; the complete table is supplementary, item (3).
@@ -1140,13 +1146,8 @@ axioms:
       nowhere else in the article.
         Place:       Rests(P)  ⟹  Place(P) ∈ {Main, Appendix};
                      ¬Rests(P) ⟹  Place(P) = Supplement.
-        Appendix kinds    = {proof or derivation, lemma/definition/
-                             construction a proof uses, procedure
-                             specification with the cited results} (closed)
-        Supplement kinds  = {code and documentation, reproduction steps and
-                             settings, complete tables or figures, data}
-                             (closed)
-        Boundary cases (i)–(iv) as stated, closed.
+        The kinds (a)–(c), (1)–(4) and the boundary cases (i)–(iv) are
+        applications of Place; where they are silent, Place decides.
         No supplement at the venue  ⟹  lookup material in an archived
                              repository with a persistent identifier.
       Independence: A1 constrains the order of dependence; A8 constrains
@@ -1162,7 +1163,8 @@ axioms:
       reader who reads the appendices to follow the argument is given a
       manual. The test is "does a claim rest on it" because that is what
       decides whether a careful reader must read it.
-      Occasion (2026-12-08): the same review as A7, in the author's words:
+      Occasion (2026-12-08): asked for together with A7, in the author's
+      words:
         「appendix還是預期要讓人讀的，但是補充材料只是查詢用的」
         「如果是程式的說明那種的應該要放入補充材料」
 

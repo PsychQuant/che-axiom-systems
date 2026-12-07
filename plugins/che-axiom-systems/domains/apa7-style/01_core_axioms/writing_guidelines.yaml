@@ -707,7 +707,10 @@ rules:
       is used when the items have none.
 
       Derived, not stated by the source. The source says how each kind of
-      list is set; it does not say when a list is called for. Here a set of
+      list is set; it does not say when a list is called for. The derived
+      clause is narrower than the source: APA also permits a displayed
+      bulleted or lettered list of phrases, and this rule keeps phrases in
+      the sentence. Here a set of
       items is written in one of four ways, a closed list (no fifth may be
       added because it resembles one of these):
         (1) Numbered list: three or more items that are parallel, each a
@@ -752,8 +755,8 @@ rules:
       own line (A1, clarity). Phrases fit in a sentence without that cost.
       Items that are not parallel cannot form a list (A9), and items linked
       by reasoning lose the links when they are displayed.
-      Occasion (2026-12-08): an author reviewing a draft asked whether three
-      parallel points written in one paragraph should be a list.
+      Occasion (2026-12-08): the author asked whether three parallel points
+      written in one paragraph should be a list.
 
     violations:
       - description: "Three parallel questions, each a sentence, run into one paragraph"

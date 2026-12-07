@@ -728,7 +728,7 @@ axioms:
 
   - id: "A7_symbol_where_first_needed"
     name: "A symbol enters where it is first needed"
-    one_liner: "An object is referred to in words until the first formula that uses it; its symbol is introduced in that sentence or the one just before it, not earlier; in the abstract and the Introduction a formula is written only when what the sentence asserts is the form of an expression."
+    one_liner: "An object is referred to in words until the first formula that uses it; its symbol is introduced in that sentence or the one just before it, not earlier, so the abstract and the opening of the Introduction carry symbols only where a formula there uses them."
 
     statement_natural: |
       A reader meets a symbol where it is introduced and has to hold it
@@ -751,15 +751,14 @@ axioms:
       in the sentence that first needs it, or in the sentence immediately
       before that one in the same paragraph (A8 says how).
 
-      The opening. In the abstract and in the Introduction, a sentence
-      contains a formula only when what it asserts is the form of an
-      expression. The forms are a closed list (no fifth may be added
-      because it resembles one of these): an identity or equation; a rate
-      or order of magnitude; a bound; the value of a constant. Any other
-      content of these parts is written in words, so it introduces no
-      symbol. (Whether a technical detail belongs in the Introduction at
-      all is the parent's A6_technical_detail_where_used; this clause adds
-      the abstract and fixes the form of what remains.)
+      The opening. Applied to the abstract and the first paragraphs of the
+      Introduction, the test means that an object is referred to there in
+      words unless a sentence there contains a formula that uses its
+      symbol (for instance the statement of the main result, when the
+      Introduction states it first). Which formulas the Introduction
+      carries at all is the parent's A6_technical_detail_where_used; this
+      axiom places no further constraint on which formulas the opening
+      contains.
 
       Exceptions, a closed list (no third may be added because it
       resembles one of these):
@@ -791,9 +790,6 @@ axioms:
                      then s_{F(σ)−1} and s_{F(σ)} are in the same paragraph.
         In words:    ∀ i < intro(σ): s_i refers to o, if at all, by a noun
                      phrase in words.
-        Opening:     ∀ s ∈ Abstract ∪ Introduction: s contains a formula
-                     ⟹ what s asserts ∈ {identity or equation, rate or order,
-                     bound, value of a constant}.   (closed)
       Exceptions = {established name used as a name, conventions paragraph
       after the Introduction}, closed; each with the boundary stated above.
       Independence: [parent A1, A4]  intro(σ) ≤ F(σ);
@@ -809,15 +805,11 @@ axioms:
       not see the cost, because the author already knows what every symbol
       stands for. The test is tied to formulas because a formula is the one
       place where a name in words cannot take the symbol's place; anywhere
-      else the name says the same thing. The opening clause keeps the test
-      from being met by writing an early formula only to carry a symbol:
-      in the abstract and the Introduction a formula is admitted only when
-      the form of the expression is itself what is claimed. Two exceptions
+      else the name says the same thing. Two exceptions
       are kept because neither postpones a reason: an established symbolic
       name is the name, and a conventions paragraph fixes generic notation
       that every later section uses.
-      Occasion (2026-12-08): an author reviewing a draft of a mathematical
-      article sentence by sentence asked for this rule, in his words:
+      Occasion (2026-12-08): the author asked for this rule, in his words:
         「通常剛開始的時候能不出現符號就不出現符號」
 
     violations:
@@ -854,8 +846,8 @@ axioms:
           least-squares estimate of the slope, β̂, satisfies E(β̂) = β when
           the errors have mean zero.
         explanation: |
-          The abstract asserts no form of an expression, so it has no
-          formula and no symbol. Each symbol is introduced in the sentence
+          The abstract contains no formula, so it introduces no symbol.
+          Each symbol is introduced in the sentence
           whose formula first uses it. (Constructed for this axiom, like the
           violations.)
       - description: "The correlation is named in words until the formula that uses it"
@@ -948,7 +940,8 @@ axioms:
       them. Abbreviations of names are outside the axiom because they are
       governed by style-guide conventions for abbreviations, not by how a
       formula is read.
-      Occasion (2026-12-08): the same review as A7, in the author's words:
+      Occasion (2026-12-08): asked for together with A7, in the author's
+      words:
         「用同位語介紹符號，就不用太多字」
 
     violations:
