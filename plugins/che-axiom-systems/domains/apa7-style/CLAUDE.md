@@ -177,7 +177,7 @@ All axioms use **Axiomatic Specification by Example (ASBE)**:
 ├── forbidden_patterns.yaml    # 46 patterns to avoid
 ├── transformation_rules.yaml  # 46 X→Y transformations
 ├── writing_style.yaml         # 9 core axioms
-└── writing_guidelines.yaml    # 17 practical rules
+└── writing_guidelines.yaml    # 18 practical rules
 ```
 
 ### Design Principles
