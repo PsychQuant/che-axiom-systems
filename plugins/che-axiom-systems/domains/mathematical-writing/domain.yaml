@@ -2,7 +2,10 @@
 # format:   yaml(結構化 ASBE schema) | markdown(散文公理) | freeform(自訂體系)
 # maturity: bootstrapped(已符合 ASBE YAML schema，validate 跑 ERROR 級) | legacy(未遷移，validate 降級 WARNING)
 domain: mathematical-writing
-description: 數學寫作（statement placement、修訂中的高度漂移、重置的引用前提、引用只向後、每個元素由前文引出、已有的結果要引用）
+description: 數學寫作（academic-writing 的子領域：父領域的公理照樣適用，本域只加較窄的規則。statement placement、修訂中的高度漂移、重置的引用前提、引用只向後、每個元素由前文引出、已有的結果要引用、符號在第一次需要的地方才出現、用同位語介紹符號）
+# 父領域（cross-domain-principles.md 第 7 條及其 2026-12-08 修正）：academic-writing 有自己的公理，
+# 那些公理對數學文章一樣適用；本域只加較窄的規則。
+parent: academic-writing
 format: yaml
 maturity: bootstrapped
 entry_points:

@@ -19,6 +19,13 @@ meta:
     further exposition axioms (constructive-over-existential presentation,
     avoidance of "obviously"/"clearly", direction discipline for bounds,
     definition-scope hygiene, equation numbering).
+    Subordination (added 2026-12-08, #54): this domain's parent is
+    `academic-writing` (cross-domain-principles.md principle 7 and its
+    amendment). A mathematical article is a scholarly article, so the
+    parent's axioms apply here as they stand; the axioms of this domain are
+    the narrower rules of formal mathematical exposition. The word
+    "Sibling" above uses the older, informal sense and does not mean a
+    sibling under principle 7 (#36).
 
 # Primitive terms — undefined concepts that form the foundation
 primitives:
@@ -490,6 +497,18 @@ axioms:
   - id: "A6_prior_result_attribution"
     name: "A result already in the literature is cited, not claimed as new"
     one_liner: "Before a result is presented as the manuscript's own, the literature is searched for it; a source that has the result, a part of it, a short step to it, or a statement of it without proof is cited at the statement with what it has; the manuscript claims only what goes beyond every source found, and never cites an unproved source in place of a proof."
+    narrowed_by: |
+      academic-writing:A9_cite_work_locator_when_needed (added 2026-12-08,
+      #54; the parent domain's axiom, which applies here under the amended
+      principle 7). Duty (3)'s "citation with a locator (theorem, equation
+      or page)" is printed as that axiom allows: the number of a numbered
+      result, equation, table or figure, with no page beside it; a page
+      only for a direct quotation or an unnumbered passage of a book. When
+      the related source is a journal article and what it has is not a
+      numbered unit, the printed citation carries author and year only, and
+      the page goes into the manuscript's checking record. The other parts
+      of duty (3) (what the source has, the map of terms, what the
+      manuscript adds) are not affected.
 
     statement_natural: |
       A result the author has derived looks new to the author, whether or not
@@ -706,6 +725,263 @@ axioms:
           it is not cited in place of a proof. What is claimed is the proved
           statement, not the formula. (All four examples are constructed for
           this axiom.)
+
+  - id: "A7_symbol_where_first_needed"
+    name: "A symbol enters where it is first needed"
+    one_liner: "An object is referred to in words until the first formula that uses it; its symbol is introduced in that sentence or the one just before it, not earlier; in the abstract and the Introduction a formula is written only when what the sentence asserts is the form of an expression."
+
+    statement_natural: |
+      A reader meets a symbol where it is introduced and has to hold it
+      from there to its first use. A symbol introduced before anything uses
+      it is a thing to remember without a reason, and in the abstract and
+      the opening paragraphs of the Introduction, where the reader is
+      learning what the article is about, symbols turn a description into
+      notation the reader cannot yet use. So an object is referred to in
+      words, by the noun phrase that names it ("the sample mean", "the
+      slope of the regression"), until its symbol is needed, and the symbol
+      is introduced where it is first needed and not earlier.
+
+      The test of "needed". A symbol for an object is first needed at the
+      first sentence, in reading order, that contains a formula in which
+      the symbol occurs. A formula is an expression in symbols built with
+      an operation, a relation or a function applied to arguments
+      (x̄ − μ, E(s²) = σ², f(θ) ≤ 1), displayed or inline. A sentence that
+      only names the object, or says of it something that can be said with
+      its name in words, does not need the symbol. The symbol is introduced
+      in the sentence that first needs it, or in the sentence immediately
+      before that one in the same paragraph (A8 says how).
+
+      The opening. In the abstract and in the Introduction, a sentence
+      contains a formula only when what it asserts is the form of an
+      expression. The forms are a closed list (no fifth may be added
+      because it resembles one of these): an identity or equation; a rate
+      or order of magnitude; a bound; the value of a constant. Any other
+      content of these parts is written in words, so it introduces no
+      symbol. (Whether a technical detail belongs in the Introduction at
+      all is the parent's A6_technical_detail_where_used; this clause adds
+      the abstract and fixes the form of what remains.)
+
+      Exceptions, a closed list (no third may be added because it
+      resembles one of these):
+        (1) Established symbolic name. A symbol that the field's textbooks
+            use as the name of the object (R² for the coefficient of
+            determination, the t statistic, the χ² test) may be used as a
+            name wherever the name is used. Boundary: it is used with its
+            standard meaning and as a name, not as an operand; once it
+            occurs in a formula, the test applies (and is then met).
+        (2) Conventions paragraph. A paragraph or section placed after the
+            Introduction and before the first section that uses them may
+            fix, together, the notational conventions of the whole article:
+            symbols for operations and generic notations (a norm, the
+            indicator function, the order symbols O(·) and o(·), the
+            transpose). Boundary: conventions only; a symbol for an object
+            of the argument (a parameter of the model, the estimator, the
+            data) is not a convention and follows the test.
+
+      Relation to the parent and to A4. The parent's A1_no_forward_dependence
+      and A4 here forbid using a symbol before it is introduced; this axiom
+      forbids introducing it well before it is used. A symbol can satisfy
+      either and violate the other.
+
+    statement_formal: |
+      Let s_1, …, s_N be the article in reading order, σ a symbol for an
+      object o, F(σ) = min{ i : s_i contains a formula in which σ occurs },
+      and intro(σ) the index of the sentence that introduces σ.
+        Not early:   intro(σ) ∈ {F(σ), F(σ) − 1}, and if intro(σ) = F(σ) − 1
+                     then s_{F(σ)−1} and s_{F(σ)} are in the same paragraph.
+        In words:    ∀ i < intro(σ): s_i refers to o, if at all, by a noun
+                     phrase in words.
+        Opening:     ∀ s ∈ Abstract ∪ Introduction: s contains a formula
+                     ⟹ what s asserts ∈ {identity or equation, rate or order,
+                     bound, value of a constant}.   (closed)
+      Exceptions = {established name used as a name, conventions paragraph
+      after the Introduction}, closed; each with the boundary stated above.
+      Independence: [parent A1, A4]  intro(σ) ≤ F(σ);
+                    [A7]             intro(σ) ≥ F(σ) − 1.
+      Remedy — move the introduction, do not delete it: write the object's
+      name in words where the symbol stood, and attach the symbol at s_{F(σ)}
+      or s_{F(σ)−1} (by apposition, A8).
+
+    rationale: |
+      An early symbol costs the reader twice: it must be held without a use,
+      and every sentence between its introduction and its use reads less
+      easily than the same sentence with the object's name. The author does
+      not see the cost, because the author already knows what every symbol
+      stands for. The test is tied to formulas because a formula is the one
+      place where a name in words cannot take the symbol's place; anywhere
+      else the name says the same thing. The opening clause keeps the test
+      from being met by writing an early formula only to carry a symbol:
+      in the abstract and the Introduction a formula is admitted only when
+      the form of the expression is itself what is claimed. Two exceptions
+      are kept because neither postpones a reason: an established symbolic
+      name is the name, and a conventions paragraph fixes generic notation
+      that every later section uses.
+      Occasion (2026-12-08): an author reviewing a draft of a mathematical
+      article sentence by sentence asked for this rule, in his words:
+        「通常剛開始的時候能不出現符號就不出現符號」
+
+    violations:
+      - description: "Symbols introduced in the abstract, where no formula uses them"
+        content: |
+          Abstract. Let β̂ denote the least-squares estimate of the slope β
+          of a simple linear regression, and let n be the sample size. We
+          show that the usual 95% confidence interval for β covers β less
+          often than its nominal level when the errors are heavy-tailed and
+          n is small.
+        explanation: |
+          No sentence of the abstract contains a formula: "covers β" and
+          "n is small" use the symbols as names. Each can be said in words,
+          so none of the three symbols is needed, and the reader of the
+          abstract holds three symbols for nothing. (Constructed for this
+          axiom; it is not taken from a manuscript.)
+      - description: "A symbol fixed in the Introduction and first used in a formula two sections later"
+        content: |
+          §1, ¶2. Write ρ for the correlation between the two predictors.
+          …
+          §3. Var(β̂₁) = σ² / {n s₁² (1 − ρ²)}.
+        explanation: |
+          F(ρ) is in §3 and intro(ρ) is in §1; the reader carries ρ through
+          §2 without a use. (Constructed for this axiom.)
+
+    compliant:
+      - description: "The objects are named in words in the abstract; the symbols enter with the first formula"
+        content: |
+          Abstract. We show that the usual 95% confidence interval for the
+          slope of a simple linear regression covers the slope less often
+          than its nominal level when the errors are heavy-tailed and the
+          sample is small.
+          §2. In the model Y_i = α + βX_i + ε_i, i = 1, …, n, the
+          least-squares estimate of the slope, β̂, satisfies E(β̂) = β when
+          the errors have mean zero.
+        explanation: |
+          The abstract asserts no form of an expression, so it has no
+          formula and no symbol. Each symbol is introduced in the sentence
+          whose formula first uses it. (Constructed for this axiom, like the
+          violations.)
+      - description: "The correlation is named in words until the formula that uses it"
+        content: |
+          §1, ¶2. The precision of the first slope depends on how strongly
+          the two predictors are correlated.
+          §3. Its variance grows with the correlation between the
+          predictors, ρ: Var(β̂₁) = σ² / {n s₁² (1 − ρ²)}.
+        explanation: |
+          intro(ρ) = F(ρ): the symbol is attached, by apposition, in the
+          sentence whose formula uses it.
+
+  - id: "A8_symbol_by_apposition"
+    name: "A symbol is introduced by apposition"
+    one_liner: "In running prose a symbol is attached to the noun phrase that names its object, in a sentence that says something about the object ('…at the sample mean, x̄'); a separate sentence such as 'Let x denote …' or 'Write x for …' is used only in a definition, inside the statement of a theorem-like environment, or to fix several symbols, or a symbol with its type or condition, at once."
+
+    statement_natural: |
+      A sentence whose only work is to attach a symbol to an object ("Let x̄
+      denote the sample mean.", "Write b for the bias.") costs the reader a
+      sentence and says nothing about the object. In running prose a symbol
+      is therefore introduced by apposition: it is placed directly after the
+      noun phrase that names the object, set off by a comma or not ("the
+      sample mean, x̄," or "the sample mean x̄"), in a sentence that also
+      says something about the object, usually the sentence whose formula
+      first uses the symbol, or the one just before it (A7).
+
+      Terms. A symbol is a letter, with or without accents, subscripts or
+      superscripts, or another mark that stands for a mathematical object
+      and occurs as an operand in formulas. An abbreviation of a name in
+      words (MLE, or HT for a named estimator) is not a symbol for this
+      axiom. Running prose is the text of the article outside the
+      statements of definitions and of theorem-like environments (theorem,
+      proposition, lemma, corollary, assumption, condition).
+
+      A separate sentence that introduces a symbol is right in exactly
+      three places. The list is closed (no fourth may be added because it
+      resembles one of these):
+        (1) A definition. The sentence introduces a new object by giving
+            its content, a defining formula or a combination of objects the
+            reader already has, together with its symbol ("Define
+            T = max_i X_i."; "Let L denote these assumptions together with
+            the principle just stated."). Boundary: the object is not
+            identified before the sentence, by a standard name or by the
+            preceding text. A sentence that attaches a symbol to "the sample
+            mean" gives no content and is not of this kind.
+        (2) The statement of a theorem-like environment or of a definition
+            environment. The objects and hypotheses are fixed in the
+            statement, often by "Let …" or "Write …", so that the statement
+            can be read on its own. Boundary: only inside the statement;
+            the same sentence in the prose before the environment falls
+            under the rule.
+        (3) Several symbols, or one symbol with a type or a condition,
+            fixed at once. The sentence fixes two or more symbols together,
+            or one symbol together with the set it ranges over or a
+            condition on it ("Let α ∈ (0, 1) be the level of the test."),
+            which an apposition could carry only with a clause. Boundary:
+            the type, range or condition is stated in that same sentence;
+            one symbol with neither is not of this kind.
+
+    statement_formal: |
+      Let s be a sentence of running prose that introduces a symbol σ for an
+      object o, and NP(o) a noun phrase in s that names o.
+        Apposition:  σ stands directly after NP(o), separated at most by a
+                     comma, and s states something about o other than
+                     "σ stands for o".
+        Separate sentence (s states only that σ stands for o) is permitted
+        iff s ∈ Def ∪ Stmt ∪ Group, closed:
+          Def:    s gives the content of o (formula, or combination of
+                  objects already introduced) and o is not identified
+                  before s;
+          Stmt:   s lies inside the statement of a definition or
+                  theorem-like environment;
+          Group:  s fixes ≥ 2 symbols, or σ with Type(σ), Range(σ) or a
+                  condition on σ.
+        Scope: σ an operand symbol; abbreviations of names excluded.
+      Relation to A7: A7 fixes which sentence introduces σ
+      (intro(σ) ∈ {F(σ) − 1, F(σ)}); A8 fixes how σ enters that sentence.
+      Remedy: merge the bare introducing sentence into the sentence that
+      says something about o, attaching σ to NP(o).
+
+    rationale: |
+      Apposition is the shortest way to give a symbol: the reader meets it
+      beside the words that say what it is, in a sentence that is already
+      doing work. A sentence of the form "Let x denote …" is the right tool
+      where an object is being created, where a statement must be readable
+      on its own, or where several symbols or a condition have to be fixed
+      at once; elsewhere it makes the prose read like a list of
+      declarations. The three places are closed so that the habit of
+      declaring every symbol in its own sentence cannot pass as one of
+      them. Abbreviations of names are outside the axiom because they are
+      governed by style-guide conventions for abbreviations, not by how a
+      formula is read.
+      Occasion (2026-12-08): the same review as A7, in the author's words:
+        「用同位語介紹符號，就不用太多字」
+
+    violations:
+      - description: "A bare sentence attaches a symbol to an object already named"
+        content: |
+          The test compares the difference between the two sample means
+          with its standard error. Write T for this ratio. The test rejects
+          when |T| > 1.96.
+        explanation: |
+          "This ratio" is already identified by the first sentence, so the
+          second sentence defines nothing, fixes one symbol with no type or
+          condition, and stands in running prose: none of the three places
+          applies. (Constructed for this axiom; it is not taken from a
+          manuscript.)
+
+    compliant:
+      - description: "The symbol attached by apposition in the sentence that uses it"
+        content: |
+          The test compares the difference between the two sample means
+          with its standard error and rejects when this ratio, T, exceeds
+          1.96 in absolute value: |T| > 1.96.
+        explanation: |
+          T is attached to the noun phrase "this ratio" in the sentence
+          whose formula first uses it.
+      - description: "A separate 'Let' sentence inside a theorem statement, and an apposition within it"
+        content: |
+          Theorem 1. Let X_1, …, X_n be independent with mean μ and finite
+          variance σ². Then the sample mean, X̄, satisfies
+          √n (X̄ − μ) → N(0, σ²) in distribution.
+        explanation: |
+          The "Let" sentence is inside the statement (place (2)) and also
+          fixes several symbols with a condition (place (3)); X̄ enters by
+          apposition. (Both examples are constructed for this axiom.)
 
 theorems:
   - id: "T1_negative_space_is_meta"

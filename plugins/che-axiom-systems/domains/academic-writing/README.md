@@ -9,7 +9,7 @@ follow and check it.
 
 | Relation | Domain | Difference |
 |----------|--------|------------|
-| Parent of specific axioms (generalization) | `mathematical-writing` | That domain covers formal mathematical exposition (theorem / remark architecture). Where an axiom here generalizes one there beyond formal mathematics, it names its parent by id in a `generalizes` field. |
+| Child domain (cross-domain principle 7, amended 2026-12-08) | `mathematical-writing` | That domain covers formal mathematical exposition (theorem / remark architecture, symbols). A mathematical article is a scholarly article, so the axioms here apply to it as they stand; that domain holds only narrower rules. Where an axiom here generalizes a more specific one there, it names that axiom by id in a `generalizes` field (a cross-reference, not a derivation). |
 | Distinct | `apa7-style` | Formatting and citation style; this domain covers the order and structure of the argument. |
 | Distinct | `academic-presentation` | Spoken talks with slides; this domain covers written articles. |
 | Distinct | `note-writing` | Private notes for the writer; this domain is addressed to peer readers. |
@@ -24,6 +24,9 @@ follow and check it.
 | `A4_own_results_after_question` | In the Introduction, the article's own results come after the research question | Before the Introduction states the research question it gives what is known, the setting and the gap; what the article itself establishes comes after the question. |
 | `A5_gap_stated_before_question` | Before the research question, the literature's gap is stated, not closed by the author's own step | Two duties before the question: take no own step about prior work (join, extension, repair), marked or not; state a known failure of a source's support before the property is relied on, and do not let the question presuppose it. Narrows A3 before the question (recorded on A3 as `narrowed_by`). |
 | `A6_technical_detail_where_used` | A technical detail (closed list of six kinds) that the Introduction's core contents (question, gap or failure of support, contributions, and A3's source and key property) do not state or depend on is not stated in the Introduction; where it goes is A1's matter. Exempt: the definition of an object the question names, a minimal set of conditions needed for faithful attribution, citation locators, A5's failure statements | A technical detail (closed list of six kinds) that the Introduction's core (question, gap or failure statements, contributions, A3's attached sentences) does not state or depend on is not stated in the Introduction; if a later section uses it, it is supplied there before that use. Exempt: the definition of the question's object, conditions needed for faithful attribution, citation locators, A5's failure statements |
+| `A7_omission_stated_neutrally` | What another work does not do is stated neutrally or as a concession, not as a fault | An omission statement takes one of two forms (closed): neutral or concession, with predicates that describe the work's content only. A specific error (miscitation, a proof step or uncovered case, a wrong value or result) may be stated directly, with its location and evidence. |
+| `A8_appendix_read_supplement_lookup` | An appendix is meant to be read; supplementary material is for lookup | A passage on which a claim rests (a proof, a derivation, a procedure whose results are claimed) goes into an appendix; material consulted only to look up or reproduce (code and documentation, reproduction steps, complete tables, data) goes into supplementary material. |
+| `A9_cite_work_locator_when_needed` | A work is cited as a whole; a locator is printed only where the reader needs it | Author and year; a locator only for a direct quotation (page), a numbered unit (its number), a chapter or section of a book or monograph-length report (its number), or an unnumbered book passage (page). Every claim is still checked against the full text; where it is supported is recorded outside the printed citation. |
 
 ## Provenance
 
@@ -43,7 +46,9 @@ review later) and A4 (in the Introduction, the article's own results after the
 research question) were added on 2026-11-23 at the author's request; A5 (before the
 research question, the literature's gap is stated, not closed by the author's own
 step) on 2026-12-03; A6 (the Introduction carries no technical detail that only a
-later section uses) on 2026-12-04. Further axioms of article craft
+later section uses) on 2026-12-04; A7 (omissions of other works stated neutrally),
+A8 (appendix versus supplementary material) and A9 (citing the whole work) on
+2026-12-08, when this domain also became the parent of `mathematical-writing`. Further axioms of article craft
 belong here when they hold across disciplines; axioms specific to formal
 mathematical exposition stay in `mathematical-writing`.
 
