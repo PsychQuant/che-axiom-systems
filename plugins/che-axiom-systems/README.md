@@ -30,7 +30,7 @@ Plugin 自帶 **19 個**已公理化的領域，安裝後聊到相關主題會�
 | `bootstrapped`（ASBE YAML schema）| `academic-presentation`、`academic-project`、`academic-writing`、`apa7-style`、`asbe`、`mathematical-teaching`、`mathematical-writing`、`weight-control` |
 | `legacy`（markdown / freeform）| `statistics`、`decision-making`、`information-theory`、`japanese-narrative`、`language-learning`、`logic-and-language`、`mathematical-education`、`mathematical-learning`、`musical-composition`、`note-writing`、`philosophy` |
 
-每個領域根目錄的 `domain.yaml` manifest 宣告其格式與成熟度，決定 `/axiom-validate` 的檢查級別。manifest 也可以宣告一個父領域（`parent`，只有一層）：父領域只寫範圍與子領域之間的引用規則、不放公理，同一個父領域底下的子領域可以在 `derives_from` 用 `<domain>:<entry>` 互相引用（`foundations/cross-domain-principles.md` 第 7 條，CI 檢查）。目前的例子是 `mathematical-education` 底下的 `mathematical-learning` 與 `mathematical-teaching`。
+每個領域根目錄的 `domain.yaml` manifest 宣告其格式與成熟度，決定 `/axiom-validate` 的檢查級別。manifest 也可以宣告一個父領域（`parent`，只有一層）。父領域分兩種：只寫範圍與子領域之間的引用規則、不放公理的，以及自己有公理、公理對子領域的對象一樣適用的；同一個父領域底下的子領域可以在 `derives_from` 用 `<domain>:<entry>` 互相引用，子領域也可以這樣引用自己的父領域（`foundations/cross-domain-principles.md` 第 7 條及其 2026-12-08 修正，CI 檢查）。目前的例子：`mathematical-education`（不放公理）底下的 `mathematical-learning` 與 `mathematical-teaching`，以及 `academic-writing`（有公理）底下的 `mathematical-writing`。
 
 ## 寫入位置（axiom-create）
 

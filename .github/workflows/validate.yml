@@ -385,11 +385,16 @@ jobs:
                         f"but the table has {len(found)} rows")
                   fail = True
 
-          # ---- sibling derivation (#32): principle 7's explicit interface ----
+          # ---- sibling and parent derivation (#32, #54): principle 7's explicit interface ----
           # A derives_from value with a colon is `<domain>:<entry>`, split at the FIRST
           # colon (slugs have none; a markdown heading may). The domain must share this
-          # domain's parent, and the entry must resolve there by yaml id or by heading —
-          # a citation that resolves nowhere reads exactly like one that does.
+          # domain's parent (a sibling) or be this domain's own parent (the 2026-12-08
+          # amendment of principle 7: a child may cite a parent that holds axioms), and
+          # the entry must resolve there by yaml id or by heading — a citation that
+          # resolves nowhere reads exactly like one that does. A parent citing its own
+          # child, and any citation between domains with different parents, still fail.
+          # Nothing here assumes that a parent holds no axioms: a parent's entries are
+          # resolved like any other domain's.
           def entry_pool(d):
               ids, heads = [], []
               for ep in manifests[d].get("entry_points") or []:
@@ -433,9 +438,12 @@ jobs:
                       derivations_checked += 1
                       tgt, entry = (s.strip() for s in ref.split(":", 1))
                       mine = parent_of.get(d)
-                      if tgt not in manifests or tgt == d or mine is None or parent_of.get(tgt) != mine:
-                          print(f"::error file={fp}::derives_from '{ref}': {tgt} is not a sibling of {d} "
-                                f"(cross-domain-principles.md principle 7)")
+                      is_sibling = (tgt in manifests and tgt != d and mine is not None
+                                    and parent_of.get(tgt) == mine)
+                      is_parent = mine is not None and tgt == mine
+                      if not (is_sibling or is_parent):
+                          print(f"::error file={fp}::derives_from '{ref}': {tgt} is neither a sibling "
+                                f"nor the parent of {d} (cross-domain-principles.md principle 7)")
                           fail = True
                           continue
                       ids, heads = entry_pool(tgt)
