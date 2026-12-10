@@ -28,6 +28,7 @@ follow and check it.
 | `A8_appendix_read_supplement_lookup` | An appendix is meant to be read; supplementary material is for lookup | A passage on which a claim rests (a proof, a derivation, a procedure whose results are claimed) goes into an appendix; material consulted only to look up or reproduce (code and documentation, reproduction steps, complete tables, data) goes into supplementary material. |
 | `A9_cite_work_locator_when_needed` | A work is cited as a whole; a locator is printed only where the reader needs it | Author and year; a locator only for a direct quotation (page), a numbered unit (its number), a chapter or section of a book or monograph-length report (its number), or an unnumbered book passage (page). Every claim is still checked against the full text; where it is supported is recorded outside the printed citation. |
 | `A10_no_self_answered_question` | The text states what is needed; it does not ask a question and answer it itself | No direct question in the author's voice that the following sentences answer. The need it raised (A2) is stated as a declarative sentence; deleting the question without a replacement breaks A2. Three kinds of question remain (closed): the research question where the Introduction poses it, a question quoted from a source or from study materials, and a question the article leaves open. Indirect questions and headings are out of scope |
+| `A11_bearer_named` | A sentence names what its words are about, unless only one candidate is in view | A relational noun (the bias, the discrimination), a verbal phrase without a subject (written as, after adjustment) and a passive without an agent each have their owner, subject or agent named in the sentence, unless the sentence and the one before it leave exactly one candidate or a stated convention fixes it. Pronouns are left to the house style |
 
 ## Provenance
 
@@ -49,7 +50,7 @@ research question, the literature's gap is stated, not closed by the author's ow
 step) on 2026-12-03; A6 (the Introduction carries no technical detail that only a
 later section uses) on 2026-12-04; A7 (omissions of other works stated neutrally),
 A8 (appendix versus supplementary material) and A9 (citing the whole work) on
-2026-12-08, when this domain also became the parent of `mathematical-writing`; A10 (no question that the text answers itself) on 2026-12-10. Further axioms of article craft
+2026-12-08, when this domain also became the parent of `mathematical-writing`; A10 (no question that the text answers itself) and A11 (the owner, subject or agent is named unless one candidate is in view) on 2026-12-10. Further axioms of article craft
 belong here when they hold across disciplines; axioms specific to formal
 mathematical exposition stay in `mathematical-writing`.
 
