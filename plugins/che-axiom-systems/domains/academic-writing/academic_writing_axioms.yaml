@@ -1490,3 +1490,292 @@ axioms:
           it; (2) is quoted from the study's materials; (3) is left open,
           and it is in fact written as an indirect question, which is a
           statement. (All examples are constructed for this axiom.)
+
+  - id: "A11_bearer_named"
+    name: "A sentence names what its words are about, unless only one candidate is in view"
+    one_liner: "When a sentence uses a relational noun (the bias, the discrimination, the difference), a verbal phrase without a subject (written as, after correcting, using), or a passive without an agent, it names the owner, the thing acted on or the agent, unless the same sentence or the one before it leaves exactly one candidate, or a convention stated earlier fixes it."
+    statement_natural: |
+      A slot is a place where a sentence refers to something without
+      naming it. This axiom covers three kinds of slot (closed list; a
+      fourth is not added by analogy):
+
+      (1) The owner of a relational noun. A relational noun names a
+          property, a part or a relation of something else: the bias (of
+          which estimator), the discrimination (of which model), the
+          difference (between which two quantities), the sample (of which
+          study).
+      (2) The subject of a verbal phrase that has none of its own: a
+          participial, absolute, infinitival or prepositional phrase
+          ("written as ...", "with the rate held fixed", "after
+          correcting", "using the model", "to compare the two") and a
+          nominalization ("under truncation", "after adjustment"). The
+          slot is what is written, held, corrected, truncated or
+          adjusted, and, where it matters, who or what does it.
+      (3) The agent of a passive verb ("is assumed", "was estimated",
+          "has been shown"): who assumes, which procedure estimates,
+          which work shows.
+
+      Candidates. For a slot in sentence s, the candidates are the things
+      named in s or in the sentence immediately before s that could fill
+      the slot grammatically and in sense.
+
+      The axiom. Every slot of kinds (1) to (3) is filled in the sentence
+      itself (the owner, the subject or the agent is named there), unless
+      the slot is clear. A slot is clear in exactly two cases (closed):
+
+      (a) it has exactly one candidate; or
+      (b) the text has stated a convention that fixes it ("throughout,
+          'the estimator' means the weighted estimator"; "all standard
+          errors are those of the ability estimate"), and the sentence
+          falls within the stated range of that convention.
+
+      A slot with no candidate, or with two or more, is filled by naming
+      the thing. The writer's knowing which one is meant does not make a
+      slot clear; the test is run on the two sentences as printed.
+
+      What the axiom does not require. It does not require repeating a
+      full noun phrase where one candidate is in view, it does not forbid
+      the passive voice, and it does not require a human agent: "the
+      interval was computed by the percentile method" fills slot (3).
+      A passive whose agent is the authors and whose statement is about
+      the study's own procedure ("responses were scored 0 or 1") has one
+      candidate under (a), because the authors are the only possible
+      agent of the study's procedure.
+
+      Outside this axiom. Pronouns and demonstratives (it, this, they,
+      these) with more than one possible antecedent are the same fault in
+      another form; the house style governs them (in this plugin,
+      apa7-style A1_clarity and R1_pronoun_distance), and this axiom does
+      not restate that rule. The standard of a comparison ("is smaller"
+      than what) is also outside it.
+    statement_formal: |
+      Let s be a sentence and s⁻ the sentence immediately before it.
+      Slots(s): the slots of kinds (1)-(3) in s. For σ ∈ Slots(s):
+        Named(σ)     ⟺  s itself names the filler of σ.
+        Cand(σ)      :=  { x named in s or s⁻ : x can fill σ
+                           grammatically and in sense }.
+        Conv(σ)      ⟺  an earlier sentence states a convention that
+                         fixes the filler of σ, and s is within its
+                         stated range.
+        Clear(σ)     ⟺  |Cand(σ)| = 1  ∨  Conv(σ).
+      Axiom:   ∀ s, ∀ σ ∈ Slots(s):  Named(σ) ∨ Clear(σ).
+      Remedy:  if ¬Named(σ) ∧ ¬Clear(σ), rewrite s so that Named(σ).
+               Deleting the phrase that carries σ is a remedy only if
+               the sentence then makes the same claim.
+    rationale: |
+      A reader checks a claim against the thing it is about. When the
+      sentence leaves that thing to be supplied, a reader with two
+      candidates in view either picks one, possibly the wrong one, or
+      stops to work it out; in a comparison of two models, two estimators
+      or two groups, which is the usual setting of an article, there are
+      nearly always two candidates. The writer does not see the gap,
+      because the writer already knows the filler. That is why the test
+      is stated on the printed sentences (the sentence and the one before
+      it) and not on what the writer intends.
+      The exemption is needed as much as the rule. Naming the owner of
+      every noun in every sentence produces text that is longer and no
+      clearer, so the rule applies only where more than one candidate, or
+      none, is in view.
+      The three kinds of slot are the ones in which English grammar lets
+      a sentence be complete while its referent is missing: a relational
+      noun takes "the" without its owner, a verbal phrase needs no
+      subject of its own, and a passive needs no agent. A finite clause
+      in the active voice has a subject by grammar, which is why the
+      axiom is not stated as "every sentence has a subject".
+      This is a convention of the author's for scholarly articles
+      (2026-12-10: every sentence needs an explicit subject unless it is
+      clear enough). "Clear enough" is given here an operational form,
+      cases (a) and (b), so that the rule can be applied sentence by
+      sentence; that form is this axiom's reading of the author's words,
+      and no style manual was checked for it.
+      Relation to other rules. apa7-style states clarity of pronoun
+      reference and placement of modifiers; this axiom covers the three
+      slots those rules do not name. mathematical-writing's A8
+      (introduce a symbol by apposition) fills the same need for symbols:
+      the noun that says what a symbol is comes first.
+    violations:
+      - description: "A subjectless phrase and a relational noun with two candidates in view"
+        content: |
+          Model A and Model B both have a rate parameter. With the rate
+          written as cr, c = 2, the two survival curves differ by less
+          than 0.01.
+        explanation: |
+          "The rate" is a relational noun with two candidates (the rate of
+          Model A, the rate of Model B), and "written as" has no subject
+          of its own. The sentence does not say in which model the rate
+          is rewritten, and the claim is false for one of the two
+          readings. (Constructed for this axiom; it is not taken from a
+          manuscript.)
+      - description: "A passive without an agent where the agent decides what the sentence claims"
+        content: |
+          Smith (2001) and the present study use the same data. It is
+          assumed that the errors are independent.
+        explanation: |
+          The agent of "is assumed" has two candidates: Smith (2001) and
+          the present authors. The first reading reports another work's
+          assumption; the second states an assumption of this article.
+          (Constructed for this axiom.)
+      - description: "A nominalization with no candidate in view"
+        content: |
+          ¶1 (ends) The survey reached 400 households.
+          ¶2 (begins) After adjustment, the mean is 3.1.
+        explanation: |
+          "Adjustment" names an action whose object and method appear in
+          neither sentence: what was adjusted (the weights, the mean, the
+          sample) and for what. The slot has no candidate, so it is not
+          clear. (Constructed for this axiom.)
+    compliant:
+      - description: "The owner and the subject are named"
+        content: |
+          Model A and Model B both have a rate parameter. When the rate
+          of Model A is written as cr with c = 2, the survival curve of
+          Model A differs from that of Model B by less than 0.01.
+        explanation: |
+          The owner of "the rate" and the subject of "written" are named
+          in the sentence. (Constructed for this axiom.)
+      - description: "One candidate in view: nothing is added"
+        content: |
+          The weighted estimator has a smaller variance in samples under
+          50. The bias is of order 1/n.
+        explanation: |
+          "The bias" has one candidate in the two sentences, the weighted
+          estimator, so case (a) holds and the owner is not repeated.
+          (Constructed for this axiom.)
+      - description: "A stated convention fixes the slot"
+        content: |
+          Throughout Section 3, "the estimator" is the weighted estimator
+          and every bias and variance is that of this estimator. [...]
+          The unweighted alternative is consistent. The variance is of
+          order 1/n.
+        explanation: |
+          Two estimators are in view in the last two sentences, but the
+          convention stated for the section fixes the owner of "the
+          variance", so case (b) holds. Without the convention the last
+          sentence would be a violation. (Constructed for this axiom.)
+
+  - id: "A12_forward_pointer_only_when_needed"
+    name: "A pointer to a later section is written only where the present passage needs it"
+    one_liner: "A forward pointer that A1 allows (a roadmap or a promissory note) is still written only in the article's overview, or where deleting it would leave the present passage with an unsupported claim, an unexplained choice or an open case. A note that some later section will do something, which the present passage does not need, is left to that section."
+    statement_natural: |
+      A1 says which forward pointers are permitted at all: a roadmap,
+      which supplies no content, and a promissory note, which states a
+      claim now and places its argument later. This axiom says when a
+      permitted pointer is worth writing.
+
+      A distant forward pointer is a sentence or clause that tells the
+      reader what a later unit will do, show, use or assume ("Section 5
+      reduces the general case to ...", "that section works with ...",
+      "we return to this in Section 7"), where the later unit is neither
+      the unit the sentence stands in nor the one that follows it. (A
+      unit is a section, or a subsection when the section is divided.)
+
+      A distant forward pointer is written in exactly two cases (closed
+      list; a third is not added by analogy):
+
+      (1) Overview. It stands in the overview of the article (the
+          paragraph at the end of the Introduction that says what each
+          section does) or in the opening of a section that says how
+          that section is organized.
+      (2) Needed here. Deleting it would leave the present passage
+          incomplete in one of three ways (closed): (a) a claim stated
+          here would have no support and no indication of where its
+          support is; (b) a choice made here (a restriction, a
+          normalization, an omission) would have no reason given; (c) a
+          case the present passage raises would be left with no
+          indication that it is treated.
+
+      The deletion test. Remove the pointer and read the passage again.
+      If every claim, choice and case in it is still accounted for, the
+      pointer is not written: what the later section does is said by that
+      section, where the reader uses it.
+
+      Importance. The author's phrase is "unless it is important". It is
+      read here as case (2): the pointer is important when the present
+      passage needs it. A later result's being important to the article
+      does not make a reminder of it important at an earlier place; the
+      overview already tells the reader where it is.
+
+      Pointers within the same unit or to the next one are transitions
+      and are outside this axiom. Backward pointers are outside it.
+    statement_formal: |
+      Let p be a forward pointer at position x with target unit U(y),
+      where A1 permits p (Roadmap(p) ∨ Promissory(p)).
+        Distant(p)    ⟺  U(y) ≠ U(x) ∧ U(y) is not the unit after U(x).
+        Overview(p)   ⟺  p stands in the article's overview or in a
+                          section opening that states its organization.
+        Needed(p)     ⟺  with p deleted, the passage at x contains a
+                          claim with no support and no locator for it,
+                          or a choice with no reason, or a raised case
+                          with no indication that it is treated.
+      Axiom:   Distant(p)  ⟹  Overview(p) ∨ Needed(p).
+      Remedy:  delete p, and check that the target unit states the same
+               thing where it uses it; if it does not, add it there.
+    rationale: |
+      A reminder of what a section several sections ahead will do asks
+      the reader to hold something that cannot be used yet. By the time
+      it can be used the reader has either forgotten it or is told again,
+      so the early sentence is read twice or not at all. The overview
+      already gives the map of the article once; pointers scattered
+      through the text repeat pieces of it at places where the reader is
+      following something else.
+      The pointers that remain are the ones that do work where they
+      stand: they tell the reader that a claim made here is supported, or
+      why a choice was made, or that a case just raised is not forgotten.
+      Those are exactly A1's promissory notes; this axiom adds that a
+      roadmap-type pointer outside the overview has no such work to do.
+      The remedy includes a check on the target, because the removed
+      sentence may be the only place where the fact is stated; deleting
+      it without that check loses content.
+      This is a convention of the author's for scholarly articles
+      (2026-12-10: a reminder of something that far ahead is not needed
+      unless it is important). The reading of "far" (not this unit or
+      the next) and of "important" (needed by the present passage) is
+      this axiom's, and no style manual was checked for it.
+      Relation to other axioms. A1 decides whether a forward pointer is
+      permitted; this axiom decides whether a permitted one is written.
+      A6 (technical detail where it is used) is the same rule for
+      content; this axiom is its counterpart for pointers.
+      mathematical-writing A9 (a section opens with its mathematics)
+      removes the announcement of what the present section will do; this
+      axiom removes the announcement of what a distant one will do.
+    violations:
+      - description: "A note in Section 2 of what Section 6 will do, which Section 2 does not use"
+        content: |
+          §2. Each household has a sampling weight w > 0. Section 6 shows
+          that the general case reduces to equal weights, and that
+          section works with equal weights after the reduction.
+          [Sections 3 to 5 use general weights.]
+        explanation: |
+          The second sentence is a distant forward pointer, and it is not
+          in the overview. Delete it: Section 2 still defines the weights,
+          and no claim, choice or case in Section 2 loses its support.
+          Section 6 states the reduction where it uses it. (Constructed
+          for this axiom; it is not taken from a manuscript.)
+      - description: "The pointer is deleted although it was the only statement of the fact"
+        content: |
+          §2 (after revision). Each household has a sampling weight w > 0.
+          §6. With equal weights, the estimator is ...
+        explanation: |
+          The pointer was removed, but Section 6 now uses equal weights
+          without saying that the general case reduces to them. The
+          remedy requires that the target unit state it. (Constructed for
+          this axiom.)
+    compliant:
+      - description: "The later section says it where it is used"
+        content: |
+          §2. Each household has a sampling weight w > 0.
+          §6. Proposition 6.1 reduces the general case to equal weights;
+          the rest of this section takes the weights equal.
+        explanation: |
+          Section 2 carries no pointer, and Section 6 states the
+          reduction at the place where the reader needs it. (Constructed
+          for this axiom.)
+      - description: "A distant pointer that the present passage needs"
+        content: |
+          §2. We restrict attention to samples of at least 20 units;
+          Section 7 shows that below this size the estimator need not
+          exist.
+        explanation: |
+          Without the pointer the restriction would be a choice with no
+          reason given, case (2)(b). The pointer is a promissory note
+          under A1 and is needed here. (Constructed for this axiom.)
