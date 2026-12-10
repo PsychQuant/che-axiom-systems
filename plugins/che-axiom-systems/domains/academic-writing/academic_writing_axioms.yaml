@@ -40,6 +40,20 @@ meta:
     section uses) was added on 2026-12-04, at the author's request, in their
     words:
       「有一些比較技術的東西可以往後面放， 通常文章剛開始不會有太多技術性的東西，加入axiom」
+    Subordination (added 2026-12-08, #54): this domain is the parent of
+    `mathematical-writing` under the amendment of cross-domain principle 7.
+    Its axioms apply to mathematical articles as they stand, and that domain
+    holds the narrower rules of formal mathematical exposition. Where the
+    text above says an axiom here "names its parent by id", the parent is
+    the more specific axiom it generalizes, not a parent domain. The author
+    asked for this relation in his words:
+      「mathematic writing是 academic-writing 的子系統」
+      「數學學術文章是學術文章，所以數學學術文章的公理要在比較narrow的地方」
+    A7 (what another work does not do is stated neutrally or as a
+    concession), A8 (an appendix is read, supplementary material is looked
+    up) and A9 (a work is cited as a whole; a locator only where the reader
+    needs it) were added on 2026-12-08 at the author's request; their words
+    are quoted in each entry's rationale.
 
 # Primitive terms — undefined concepts that form the foundation
 primitives:
@@ -76,6 +90,14 @@ axioms:
     name: "No forward dependence in any scholarly article"
     one_liner: "Rest only on items already met; a pointer ahead is a roadmap or a promissory note, nothing else."
     generalizes: "mathematical-writing/A4_reading_order_dependence"
+    annotation: |
+      Added 2026-12-08 (#54). Since the amendment of cross-domain principle
+      7, `academic-writing` is the parent domain of `mathematical-writing`.
+      The words "parent" in this entry ("Relation to the parent" in
+      statement_formal) and in the domain description name the more
+      specific axiom this one generalizes, not a parent domain. Inheritance
+      runs the other way: this axiom applies to mathematical articles as it
+      stands.
 
     statement_natural: |
       In a scholarly article of any discipline, a sentence may depend only on
@@ -920,3 +942,397 @@ axioms:
           for this axiom, like the violation. The excerpt is taken to open
           the Introduction with the estimator as its object; what calls for
           the estimator is not shown.)
+
+  - id: "A7_omission_stated_neutrally"
+    name: "What another work does not do is stated neutrally or as a concession, not as a fault"
+    one_liner: "A sentence saying what a cited work does not cover keeps the fact and describes the work's scope, either neutrally or after granting what the work does; it does not present the omission as a failing. A specific error in the work is stated directly, with its location and the evidence."
+
+    statement_natural: |
+      An article often has to say what earlier work does not do: that is
+      where its question comes from (A4's gap) and where cited support runs
+      out (A5's second duty). The fact is needed; reproach is not. A
+      sentence that presents another work's omission as a failing reads as
+      an attack on its authors, invites a defensive reading from referees
+      who may be those authors, and adds nothing the reader needs: what a
+      work covers is a fact about its scope, not a fault.
+
+      Scope. An omission statement is a sentence of the article that says a
+      cited work, other than the article itself, does not cover a case,
+      does not prove or report something, or does not consider a question.
+      What the article says about its own limits is not in scope.
+
+      Every omission statement takes one of two forms. The list is closed
+      (no third may be added because it resembles one of these):
+        (1) Neutral. The sentence states what the work covers or assumes,
+            what lies outside it, or both, and every predicate it applies to
+            the work or its authors describes the work's content (what it
+            assumes, treats, proves, reports or considers), none its quality
+            or its authors' conduct.
+        (2) Concession. The sentence, or the sentence just before it, first
+            states what the work does or why its scope suited its aim, and
+            then states what remains, under the same condition on
+            predicates as (1).
+      A sentence in neither form is rewritten into one of them, and the
+      fact it states is kept.
+
+      Exception: a specific error. An error in a cited work is not an
+      omission and may be stated directly. The kinds of error are a closed
+      list (no fourth may be added because it resembles one of these):
+        (a) a citation in the work that does not support what it is cited
+            for;
+        (b) a step of a proof that does not follow, or a case that a proof
+            claims to cover and does not treat;
+        (c) a wrong value, formula or result.
+      "Directly" means as a fact about the work, with both (i) its location
+      and (ii) the evidence, shown in the article (the computation, a
+      counterexample, the passage). The location is printed as
+      A9_cite_work_locator_when_needed allows: the number of the result,
+      equation, table or figure, or of the chapter or section of a book,
+      where the error lies; when it lies in no numbered unit, the passage is
+      quoted, with its page (A9's case (1)). Without both, the sentence is an omission statement and
+      takes form (1) or (2). Stated directly or not, the predicates still
+      describe the work and not its authors' conduct.
+
+      Relation to A5: A5's second duty requires the article to say when the
+      support it cites fails; this axiom fixes only the form of that
+      statement, and form (1) meets it, as A5's compliant example shows.
+
+    statement_formal: |
+      Let Om be the omission statements: sentences s asserting that a cited
+      work W ≠ the article does not cover, prove, report or consider x. Let
+      Pred(s, W) be the predicates s applies to W or its authors, each in
+      Content (assumes, treats, proves, reports, considers, and their
+      negations) or in Judgement (quality of W, conduct of its authors).
+        Neutral(s)     ⇔  s states Covers(W) or Outside(W) (or both)
+                          ∧ Pred(s, W) ⊆ Content
+        Concession(s)  ⇔  s or its predecessor states Does(W) or
+                          SuitsAim(W), then s states Outside(W)
+                          ∧ Pred(s, W) ⊆ Content
+        Form:          ∀ s ∈ Om:  Neutral(s) ∨ Concession(s)      (closed)
+        Error:         s states an error e of W with
+                       kind(e) ∈ {miscitation, proof step or uncovered case,
+                       wrong value or result} (closed) ∧ Loc(e) ∧ Evidence(e)
+                       shown in the article, Loc(e) printed as A9 allows
+                       (numbered unit, or quoted passage with page)
+                       ⟹  s ∉ Om;
+                       still Pred(s, W) ⊆ Content.
+      Remedy — rewrite the form, keep the fact: Outside(W) in the rewritten
+      sentence equals Outside(W) in the original.
+
+    rationale: |
+      The reader needs to know what earlier work covers so as to see what
+      the article adds; the reader does not need the author's verdict on
+      the earlier authors. Reproach costs the article its readers' trust in
+      its fairness, and the referees most likely to be asked are the
+      authors being reproached. The two forms are closed because a sentence
+      can sound mild and still blame ("merely", "only manages to"); the test
+      on predicates decides it, not the tone a reader happens to hear. An
+      error is treated differently because it is not a matter of scope: a
+      wrong step or a wrong value has to be said plainly so that the reader
+      can rely on the correction, and the location and the evidence are
+      what make a plain statement fair.
+      Occasion (2026-12-08): asked for by the author when this domain
+      became the parent of mathematical-writing, in his words:
+        「aca writing的公理也有一個是降低攻擊性」
+
+    violations:
+      - description: "An omission presented as a failing"
+        content: |
+          Source R unfortunately fails to consider unbounded observations,
+          so its theorem is of little use in practice.
+        explanation: |
+          "Unfortunately", "fails to" and "of little use" judge the work
+          rather than describe its content; the fact (R treats bounded
+          observations only) is buried under the verdict. (Constructed for
+          this axiom; it is not taken from a manuscript.)
+      - description: "An error asserted without location or evidence"
+        content: |
+          The proof in Source R is wrong.
+        explanation: |
+          The sentence names neither the step nor the evidence, so it is
+          not the exception; read as an omission statement, it is in
+          neither form. (Constructed for this axiom.)
+
+    compliant:
+      - description: "Neutral form"
+        content: |
+          The theorem of Source R assumes bounded observations; unbounded
+          observations are outside its scope.
+        explanation: |
+          Every predicate applied to R describes its content. The fact is
+          the same as in the first violation.
+      - description: "Concession form"
+        content: |
+          Source R settles the bounded case, which covers the applications
+          it was written for; the unbounded case remains open.
+        explanation: |
+          The sentence grants what R does and why its scope suited its aim,
+          then states what remains.
+      - description: "A specific error stated directly, with location and evidence"
+        content: |
+          Lemma 3 of Source R states its bound for all k ≥ 1, but its
+          proof treats only k ≥ 2. At k = 1 the bound fails: for n = 4
+          the left side equals 1/2 and the right side 1/4.
+        explanation: |
+          A case the proof claims to cover and does not treat, kind (b),
+          located by the lemma's number (A9's case (2), no page) and with a
+          computation shown. (All examples are
+          constructed for this axiom.)
+
+  - id: "A8_appendix_read_supplement_lookup"
+    name: "An appendix is meant to be read; supplementary material is for lookup"
+    one_liner: "A passage goes into an appendix when a reader following the argument is expected to read it, because a claim of the article rests on it (a proof, a derivation, a procedure whose results are claimed); it goes into supplementary material when it is consulted only to look something up or to reproduce the work (program documentation, reproduction steps, complete tables, data)."
+
+    statement_natural: |
+      Readers treat an appendix as part of the article: it is printed with
+      it, and referees read it. They treat supplementary material as an
+      archive opened only to look something up. So whether a passage goes
+      into an appendix or into supplementary material is decided by
+      whether a reader following the argument is expected to read it.
+
+      The test. A passage is read for the argument when some claim of the
+      main text or of an appendix rests on it: the claim's support is in the
+      passage and nowhere else in the article. Such a passage goes into the
+      main text or into an appendix. A passage on which no claim of the
+      article rests, consulted only to look up a detail or to repeat a
+      computation, goes into supplementary material.
+
+      The test decides. The lists below apply it to the kinds of passage
+      that come up most often; they are applications, not a definition,
+      and a passage that fits none of them is placed by the test alone.
+      Passages that go into an appendix:
+        (a) a proof or derivation of a result the article states;
+        (b) a lemma, definition or construction that such a proof uses;
+        (c) the specification of a procedure whose results the article
+            reports (a simulation's design: what is simulated, the
+            conditions, the sample sizes, the number of replications; an
+            algorithm's steps), with the results that the article's claims
+            cite.
+      Passages that go into supplementary material:
+        (1) program code and its documentation;
+        (2) the steps and settings for reproducing a computation (software
+            versions, random seeds, commands);
+        (3) complete tables or figures, of which the article reports the
+            part its claims use;
+        (4) data files.
+
+      Boundary cases, each settled by the test:
+        (i)   A table whose summary a claim uses: the summary (the rows or
+              statistics the claim cites) is in the main text or an
+              appendix; the complete table is supplementary, item (3).
+        (ii)  An algorithm: its steps, when a proof or a claim refers to
+              them, are appendix item (c); its implementation is
+              supplementary item (1).
+        (iii) An additional analysis: if the article states a conclusion
+              from it (for instance, that a result does not depend on a
+              choice), its design and the results the conclusion cites are
+              appendix item (c); if the article states no conclusion from
+              it, it is supplementary item (3).
+        (iv)  A venue without supplementary material: the lookup material
+              goes into an archived public repository with a persistent
+              identifier, cited in the article; it is not moved into an
+              appendix.
+
+      Relation to A1: a pointer from the main text to an appendix is a
+      roadmap or a promissory note in A1's sense; this axiom does not allow
+      the main text to depend on an appendix for an item it needs earlier.
+      Relation to A6: A6 takes technical detail out of the Introduction and
+      leaves its place to A1; this axiom decides, for material taken out of
+      the main text, between an appendix and supplementary material.
+
+    statement_formal: |
+      Let P be a passage and Claims the claims of the main text and of the
+      appendices. Rests(P) ⇔ ∃ c ∈ Claims whose support lies in P and
+      nowhere else in the article.
+        Place:       Rests(P)  ⟹  Place(P) ∈ {Main, Appendix};
+                     ¬Rests(P) ⟹  Place(P) = Supplement.
+        The kinds (a)–(c), (1)–(4) and the boundary cases (i)–(iv) are
+        applications of Place; where they are silent, Place decides.
+        No supplement at the venue  ⟹  lookup material in an archived
+                             repository with a persistent identifier.
+      Independence: A1 constrains the order of dependence; A8 constrains
+      the container of a passage. A passage placed by A8 still obeys A1.
+
+    rationale: |
+      The two containers promise different things to the reader. An
+      appendix promises that what is there is part of the argument and has
+      been refereed with it; supplementary material promises only that it
+      can be found. A proof in supplementary material breaks the first
+      promise: the result that rests on it is read without its support.
+      Program documentation in an appendix breaks it the other way: the
+      reader who reads the appendices to follow the argument is given a
+      manual. The test is "does a claim rest on it" because that is what
+      decides whether a careful reader must read it.
+      Occasion (2026-12-08): asked for together with A7, in the author's
+      words:
+        「appendix還是預期要讓人讀的，但是補充材料只是查詢用的」
+        「如果是程式的說明那種的應該要放入補充材料」
+
+    violations:
+      - description: "Program documentation placed in an appendix"
+        content: |
+          Appendix C. The R package. Install it with the package manager;
+          the function fit_model() takes the arguments data, formula and
+          weights, and returns …
+        explanation: |
+          No claim of the article rests on the installation or the argument
+          list; the reader looks them up only to run the code. This is
+          supplementary item (1). (Constructed for this axiom; it is not
+          taken from a manuscript.)
+      - description: "The proof of a main result placed in supplementary material"
+        content: |
+          Theorem 2. The estimator is consistent under (A1)–(A3). (Proof in
+          the Supplementary Material, Section S1.)
+        explanation: |
+          The theorem rests on the proof, so a reader following the argument
+          is expected to read it: appendix item (a). (Constructed for this
+          axiom.)
+
+    compliant:
+      - description: "Appendices carry what the claims rest on; the supplement carries what is looked up"
+        content: |
+          Appendix A. Proof of Theorem 2.
+          Appendix B. Simulation design: the conditions, the sample sizes
+          20, 50 and 200, and 5,000 replications per condition.
+          Supplementary Material. S1: code and its documentation. S2: steps
+          and settings to reproduce the simulation. S3: bias and coverage
+          for all 36 conditions, of which Table 3 reports the nine that the
+          text discusses.
+        explanation: |
+          A and B are appendix items (a) and (c); S1, S2 and S3 are
+          supplementary items (1), (2) and (3), and S3 is boundary case (i).
+          (Constructed for this axiom, like the violations.)
+
+  - id: "A9_cite_work_locator_when_needed"
+    name: "A work is cited as a whole; a locator is printed only where the reader needs it"
+    one_liner: "In the printed text a citation names the work (author and year); a locator is printed only for a direct quotation (the page), a numbered result, equation, table or figure (its number), a chapter or section of a book or monograph-length report (its number), or an unnumbered passage of a book (the page). Every claim is still checked against the full text, and where it is supported is recorded outside the printed citation."
+
+    statement_natural: |
+      In the printed text of a scholarly article a citation names the work,
+      by author and year. A locator (a page, or the number of a part of the
+      work) is printed only in four cases. The list is closed (no fifth may
+      be added because it resembles one of these):
+        (1) A direct quotation, in quotation marks or as a block quotation:
+            the page (or, for a source without pages, the locator that
+            apa7-style prescribes for that case).
+        (2) A numbered result, equation, table or figure of the cited work:
+            its number, and no page. Boundary: the sentence refers to that
+            unit itself (states it, applies it or reports from it); a claim
+            paraphrased from the work's argument is not this case because a
+            numbered unit lies near it.
+        (3) A chapter or section of a book or of a monograph-length report:
+            its number, and no page. Boundary: the work is a book or a
+            report of monograph length, and the sentence refers to that
+            part; a section of a journal article is not this case.
+        (4) A passage of a book that has no numbered unit to point to: the
+            page. Boundary: the work is a book, and the passage is narrower
+            than any numbered chapter or section and is not a numbered
+            result, equation, table or figure.
+      Everywhere else the citation carries no locator. In particular, a
+      claim paraphrased from a journal article is cited by author and year
+      alone.
+
+      What this axiom does not relax. It is about what is printed. The
+      author still checks every claim against the full text of the work it
+      is attributed to (A3's faithfulness), and records where the claim is
+      supported, with the page, in a record kept with the manuscript (its
+      outline, flow or ledger of claims). That record is the record of the
+      checking and is not part of the printed citation. The rule removes
+      page numbers from the reader's way, not from the author's work.
+
+    statement_formal: |
+      Let c be a printed citation of a work W attached to a sentence s, and
+      Loc(c) the locator it prints (possibly none).
+        Loc(c) ≠ none  ⟹  case(s, W) ∈ {quotation, numbered unit,
+                          book or monograph part, unnumbered book passage}
+                          (closed), with
+          quotation              ⟹ Loc(c) = page (or apa7-style's locator
+                                   for a source without pages)
+          numbered unit          ⟹ Loc(c) = its number, no page
+          book or monograph part ⟹ Loc(c) = its number, no page
+          unnumbered book passage⟹ Loc(c) = page
+        otherwise   Loc(c) = none.
+      Checking:  ∀ claim attributed to W: checked against the full text of
+                 W, and Support(claim) = (W, page) recorded in the
+                 manuscript's record R; R ∩ PrintedText = ∅.
+      Independence: A3 requires the attached sentences to say what the cited
+      passage states; A9 fixes what of the passage's location is printed.
+
+    rationale: |
+      A page on every citation interrupts the sentence and reads as a
+      display of the checking rather than as help to the reader. The reader
+      of a journal article looks up the work, not the page, except in the
+      four cases: a quotation has to be found word for word, a numbered
+      unit is found faster by its number than by a page, and a part of a
+      book, or a passage in it, is the one place where the work is too long
+      to search. Separating the printed citation from the checking record
+      keeps both: the reader gets a clean sentence, and the author keeps
+      the page for every claim where it can be checked again.
+      The citation format itself belongs to `apa7-style`. APA requires a
+      page for a direct quotation (Publication Manual, 7th ed., Section
+      8.25; Section 8.28 for sources without pages), and it does not
+      require one for a paraphrase, allowing it when it would help readers
+      find a passage in a long or complex work such as a book (Section
+      8.23). Those section numbers were read from the repository's
+      reference copy of the manual on 2026-12-08. This axiom is a choice
+      within what APA permits.
+      Examples written before this axiom: the examples of A3, A5 and A6
+      print pages for paraphrased claims, some next to a theorem number.
+      They were written to illustrate those axioms and are left as they
+      stand; they are not models of citation form.
+      Narrowing (named): `mathematical-writing` A6_prior_result_attribution,
+      duty (3), asks for a citation "with a locator (theorem, equation or
+      page)". Under the amended principle 7 this axiom applies to that
+      child domain, so for a journal article whose related content is not a
+      numbered unit the page moves from the printed citation to the
+      checking record. The narrowing is recorded on that entry as
+      `narrowed_by`.
+      Occasion (2026-12-08), in the author's words:
+        「不要過度引用頁數，而通常是以整個文章為單位引用」
+
+    violations:
+      - description: "Pages printed for claims paraphrased from journal articles"
+        content: |
+          Ridge regression shrinks the coefficients toward zero (Source A,
+          1970, p. 56), and its mean squared error is smaller than that of
+          least squares for some value of the penalty (Source A, 1970,
+          pp. 58–59; Source B, 1975, p. 112).
+        explanation: |
+          Both claims are paraphrased from journal articles, and none of the
+          four cases applies, so no locator is printed. The pages belong in
+          the checking record. (Constructed for this axiom; it is not taken
+          from a manuscript.)
+      - description: "A page added beside the number of a theorem"
+        content: |
+          By Theorem 2 of Source A (1970, p. 58), there is a penalty for
+          which the mean squared error is smaller.
+        explanation: |
+          Case (2): the theorem's number is the locator, and the page is
+          not printed. (Constructed for this axiom.)
+
+    compliant:
+      - description: "The same claims cited as whole works; the record keeps the pages"
+        content: |
+          Printed: Ridge regression shrinks the coefficients toward zero,
+          and its mean squared error is smaller than that of least squares
+          for some value of the penalty (Source A, 1970; Source B, 1975).
+          By Theorem 2 of Source A (1970), such a penalty exists.
+          Checking record kept with the manuscript: "shrinks toward zero" —
+          Source A, p. 56; "smaller mean squared error for some penalty" —
+          Source A, pp. 58–59, Theorem 2; Source B, p. 112.
+        explanation: |
+          The printed sentences carry author and year, and the theorem's
+          number where the sentence refers to the theorem. The pages are
+          kept, where the author checks them, outside the printed text.
+      - description: "The four cases"
+        content: |
+          (1) "The penalty trades bias for variance" (Source A, 1970, p. 57).
+          (2) Equation 4 of Source B (1975) gives the optimal penalty.
+          (3) Chapter 3 of Source C (2009), a monograph, treats the choice
+              of penalty.
+          (4) Source C (2009, p. 141) gives the only worked example of the
+              choice in that book.
+        explanation: |
+          A quotation with its page; a numbered equation with its number; a
+          chapter of a monograph with its number; an unnumbered passage of a
+          book with its page. (All examples are constructed for this axiom.)

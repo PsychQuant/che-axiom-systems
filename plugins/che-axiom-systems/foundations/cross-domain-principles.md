@@ -29,6 +29,15 @@ Children of the same parent may cite each other's entries in `derives_from`, wri
 
 Principle 1 still holds within a parent. A child is answerable for what it asserts, and citing a sibling's entry does not confer the sibling's competence on it.
 
+**Amendment (2026-12-08, #54): parents that hold axioms.** The three paragraphs above stand as written; this amendment narrows one clause and extends the citation interface. Narrowed: the clause "it holds no axioms of its own" now describes only the first of the two kinds of parent below; it no longer forbids a parent of the second kind. A parent domain is of exactly one of these two kinds. The list is closed: no third kind may be added because it resembles one of these.
+
+1. *Scope-only parent.* It states the scope its children share and the convention by which they cite each other, and it holds no axioms. A parent is of this kind if and only if its entry points contain no axiom, theorem or rule. `mathematical-education` is of this kind.
+2. *Parent that holds axioms.* It holds axioms of its own, and its subject contains the subject of each child: whatever a child is about, the parent is also about (a mathematical article is a scholarly article). The parent's axioms apply to the subject of every child as they stand, without restatement in the child. A child adds only rules narrower than its parent's: rules about a part of the parent's subject, or rules that impose a condition the parent does not. No axiom of a child may contradict an axiom of its parent (principle 3). Inheritance runs downward only: a child's rules do not apply to the rest of the parent's subject. `academic-writing` is of this kind, and `mathematical-writing` is its child.
+
+Citation. A child may cite an entry of its own parent in `derives_from`, written `<parent>:<entry>` exactly as for a sibling; this extends the explicit interface above. A parent does not cite its children in `derives_from`, because a narrower rule cannot ground a wider one. Siblings may still cite each other, and every other derivation across domains remains prohibited. A field other than `derives_from` that names an entry of another domain (such as `generalizes`) is a cross-reference in prose, not a derivation, and this principle places no constraint on it.
+
+Subordination stays one level deep for both kinds: a parent of either kind is a top-level domain. Principle 1 holds between a child and a parent that holds axioms as it holds between siblings: a child is answerable for its own rules, and an inherited axiom is cited as the parent's, labelled with the parent's domain.
+
 ## Revision Rules
 
 ### SCD2 (Add Only)

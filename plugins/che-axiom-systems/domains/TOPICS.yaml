@@ -24,10 +24,13 @@
             literature review, 文獻回顧, related work, 引用文獻放哪, 第一次介紹, introduce with citation,
             引言, introduction, 研究問題, research question, 研究結果, 結果預告, 太早揭露, own results, preview of results,
             文獻的問題, 文獻缺口, literature gap, 自己的推論, 混入貢獻, own step, problem statement,
-            技術細節, 太技術, technical detail, 條件放後面, conditions later, 開頭太技術]
+            技術細節, 太技術, technical detail, 條件放後面, conditions later, 開頭太技術,
+            語氣, 攻擊性, 批評文獻, tone, criticism of prior work, limitation of prior work, 讓步, concession,
+            附錄, appendix, 補充材料, supplementary material, online supplement, 程式說明, reproduction,
+            頁碼, page numbers, 引用頁數, locator, pinpoint citation]
 - domain: apa7-style
   aliases: [APA, apa7, APA格式]
-  keywords: [引用格式, citation, 參考文獻, reference, in-text citation, DOI, 期刊格式, 學術格式規範, biblatex-apa-zh, 中文引用, 全形括號, 標題階層, heading levels, 標點, punctuation, 括號, parentheses]
+  keywords: [引用格式, citation, 參考文獻, reference, in-text citation, DOI, 期刊格式, 學術格式規範, biblatex-apa-zh, 中文引用, 全形括號, 標題階層, heading levels, 標點, punctuation, 括號, parentheses, 條列, 列點, list, bulleted list, numbered list, seriation]
 - domain: asbe
   aliases: [ASBE, asbe方法論]
   keywords: [公理化方法, axiomatic specification, 範例錨定, 雙層表達, bootstrap, 公理 schema, specification by example]
@@ -63,6 +66,7 @@
             前向引用, forward reference, 引用方向, reading order,
             引用檢查, citation set, 區間引用, range reference,
             flow, 行文順序, 例子擺放, worked example, motivation, 承接, transition,
+            符號引入, introducing notation, 符號太早, 摘要裡的符號, symbols in the abstract, 同位語, apposition, Let x denote,
             已知結果, known result, 重複推導, re-derivation, prior result, 新穎性, novelty, 貢獻, contribution,
             引用代替證明, cite instead of prove]
 - domain: musical-composition

@@ -683,3 +683,115 @@ rules:
         explanation: |
           Statistics and citations are conventional uses of parentheses and
           are outside this rule.
+
+  # ========================================
+  # LIST RULES (derived from A1, A9)
+  # ========================================
+
+  - id: "R_L1_when_to_use_a_list"
+    name: "When to Use a List"
+    one_liner: "Three or more parallel items that each need a sentence or more are set as a displayed list, numbered when their order matters and bulleted otherwise; items that are phrases stay in the sentence as a series"
+    derives_from: ["A1_clarity", "A9_parallel_structure"]
+
+    statement_natural: |
+      From the source. A list (the manual's term is seriation) helps readers
+      see a related set of key points, and its items are parallel in syntax
+      and in concept. Within a sentence, a series of three or more items
+      takes a comma before the last item, and semicolons when an item
+      already contains commas. Lowercase letters in parentheses may mark the
+      items of a complex series within a sentence; they draw some attention
+      to the items, less than a displayed list does. A numbered list
+      displays complete sentences or paragraphs in a series; when the items
+      are phrases, a lettered or bulleted list is used instead. Numbers
+      suggest an order (in time, importance or priority), so a bulleted list
+      is used when the items have none.
+
+      Derived, not stated by the source. The source says how each kind of
+      list is set; it does not say when a list is called for. The derived
+      clause is narrower than the source: APA also permits a displayed
+      bulleted or lettered list of phrases, and this rule keeps phrases in
+      the sentence. Here a set of
+      items is written in one of four ways, a closed list (no fifth may be
+      added because it resembles one of these):
+        (1) Numbered list: three or more items that are parallel, each a
+            complete sentence or longer, whose order matters (the steps of
+            a procedure, questions referred to later by number, conclusions
+            in order of importance).
+        (2) Bulleted list: three or more items that are parallel, each a
+            complete sentence or longer, with no order among them.
+        (3) Series within the sentence: items that are phrases, shorter
+            than a sentence; marked (a), (b), (c) when the items are long or
+            contain commas, so that the reader can see where each ends.
+        (4) Ordinary prose: items that are not parallel, such as steps of
+            an argument where each follows from the one before, or only two
+            items that each need a sentence or more.
+
+    statement_formal: |
+      Let I = {i_1, …, i_k} be a set of items the text presents together.
+      From the source:
+        Parallel(I) required for any list                       [A9]
+        Series in sentence, k ≥ 3 → serial comma; item contains comma → semicolons
+        Numbered(I) → ∀i: CompleteSentence(i) ∨ Paragraph(i)
+        Numbered(I) connotes Order(I);  ¬Order(I) → Bulleted(I)
+      Derived (closed list of four forms):
+        Parallel(I) ∧ k ≥ 3 ∧ ∀i: Length(i) ≥ sentence ∧ Order(I)   → Numbered list
+        Parallel(I) ∧ k ≥ 3 ∧ ∀i: Length(i) ≥ sentence ∧ ¬Order(I)  → Bulleted list
+        Parallel(I) ∧ ∀i: Phrase(i)                                 → Series in sentence
+                                       (lettered if items long or contain commas)
+        ¬Parallel(I) ∨ (k = 2 ∧ ∀i: Length(i) ≥ sentence)           → Prose
+
+    rationale: |
+      Source: Publication Manual of the American Psychological Association
+      (7th ed.), Sections 6.49 to 6.52 (lists: guidelines, lettered,
+      numbered and bulleted lists), read on 2026-12-08 from the reference
+      copy of the manual that this domain keeps out of version control.
+      The statements above restate the source in other words; no example
+      is taken from it.
+
+      The derived clause answers the question the source leaves open: when
+      to display a set of items at all. Three or more parallel items that
+      each take a sentence are hard to hold apart in a paragraph, and the
+      reader has to find where each begins; displayed, each starts on its
+      own line (A1, clarity). Phrases fit in a sentence without that cost.
+      Items that are not parallel cannot form a list (A9), and items linked
+      by reasoning lose the links when they are displayed.
+      Occasion (2026-12-08): the author asked whether three parallel points
+      written in one paragraph should be a list.
+
+    violations:
+      - description: "Three parallel questions, each a sentence, run into one paragraph"
+        content: |
+          We ask whether the slope differs between the groups, and we also
+          ask whether the residual variance differs between them; a further
+          question is whether the difference in slopes remains after
+          adjustment for age.
+        explanation: |
+          Three parallel questions, each a sentence long, are set as prose,
+          and their forms drift (a whether-clause, a second whether-clause,
+          a noun phrase). Displayed and numbered, they can also be referred
+          to later as Question 1, 2 and 3.
+      - description: "Phrases with no order displayed as a numbered list"
+        content: |
+          The covariates were:
+          1. age
+          2. sex
+          3. income
+        explanation: |
+          The items are phrases and have no order; numbers suggest one.
+
+    compliant:
+      - description: "The questions as a numbered list"
+        content: |
+          We address three questions:
+          1. Does the slope differ between the groups?
+          2. Does the residual variance differ between the groups?
+          3. Does the difference in slopes remain after adjustment for age?
+        explanation: |
+          Three parallel items, each a sentence, in an order the article
+          uses later.
+      - description: "The covariates as a series in the sentence"
+        content: |
+          The covariates were age, sex, and income.
+        explanation: |
+          Phrases stay in the sentence, with a serial comma. (All examples
+          are constructed for this rule.)

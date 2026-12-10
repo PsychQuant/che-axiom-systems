@@ -49,8 +49,10 @@ manifest 缺失（使用者本地自建的舊 domain）→ 視同 `markdown/lega
 
 **從屬關係**（`parent`，選填；cross-domain-principles.md 第 7 條）：manifest 有 `parent` 的是子領域，被其他域當作 `parent` 的是父領域。
 
-- **父領域**只放範圍與引用規則、不放公理，所以**不跑 Step 2 的 A1–A5**，改成一行 `ℹ️ parent domain — no axioms by design (principle 7)`；Step 1.6 的「空 domain」WARNING 也不適用於它。
-- **子領域**照常驗證。它的條目可以只有從兄弟領域推導出來的定理、沒有自己的公理；這是第 7 條允許的，A4 不因此報 WARNING。
+- 父領域分兩種（第 7 條的 2026-12-08 修正）：
+  - **只劃定範圍的父領域**（entry points 裡沒有任何公理、定理或規則）只放範圍與引用規則，所以**不跑 Step 2 的 A1–A5**，改成一行 `ℹ️ parent domain — no axioms by design (principle 7)`；Step 1.6 的「空 domain」WARNING 也不適用於它。
+  - **有公理的父領域**（例：`academic-writing`）照一般領域完整驗證 A1–A5，不因為它是父領域而略過。
+- **子領域**照常驗證。它的條目可以只有從兄弟領域或父領域推導出來的定理、沒有自己的公理；這是第 7 條允許的，A4 不因此報 WARNING。父領域有公理時，另外檢查（WARNING）：子領域的每條公理是否比父領域窄、有沒有和父領域的公理矛盾、有沒有只是重述父領域的公理（A4 冗餘的跨層版本）；這一項只能靠閱讀判斷，CI 不檢查。
 - 本地 `axioms/` 領域的 `parent` 若指向 plugin 內建領域：本版不支援 → WARNING，不解析跨域引用。
 
 **驗證檔案集**：manifest `entry_points` 所列檔案＋其同層兄弟公理檔（如 `01_core_axioms/*.yaml`）＋**該域根目錄的 `candidates.md`**（若存在——entry_points 可能在子目錄，此檔須明列才撈得到；僅作 context，見下方異質檔案條款）。一律排除 `archive/`、`archived/`、`06_reference/` 等參考資料目錄與 dotdirs — archive 內是被取代的舊公理，納入會產生假重複/假矛盾誤報。`entry_points` 指向不存在的檔案 → WARNING。**路徑邊界**：entry_points 解析結果必須落在該 domain 目錄內；含 `..`、絕對路徑、或解析後跳出目錄 → WARNING + 忽略該項。
@@ -77,7 +79,7 @@ manifest 缺失（使用者本地自建的舊 domain）→ 視同 `markdown/lega
 |-----------|----------|--------|
 | A1 雙層表達 | 有 `statement_natural` 和 `statement_formal`？ | ERROR |
 | A2 範例錨定 | 有至少 1 個 `violations` 和 1 個 `compliant`？ | ERROR |
-| A3 層級推導 | 非公理的項目有 `derives_from`？DAG 無環？帶 `:` 的值（`<domain>:<entry>`）指向同一父領域的兄弟領域、且在那裡解析得到 id 或完整標題？ | ERROR |
+| A3 層級推導 | 非公理的項目有 `derives_from`？DAG 無環？帶 `:` 的值（`<domain>:<entry>`）指向同一父領域的兄弟領域或本域自己的父領域、且在那裡解析得到 id 或完整標題？ | ERROR |
 | A4 最小公理集 | 公理之間是否獨立？有無冗餘？ | WARNING |
 | A5 語意等價 | natural 和 formal 表達同一件事？ | WARNING |
 

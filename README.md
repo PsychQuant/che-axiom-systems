@@ -43,7 +43,7 @@ Claude Code marketplace，散發 **跨領域形式化公理體系** plugin。
 
 ## 內建領域（plugin 自帶）
 
-19 個公理化領域，完整清單見 [`plugins/che-axiom-systems/domains/INDEX.md`](plugins/che-axiom-systems/domains/INDEX.md)（含各領域的父領域、format / maturity / entry point）。領域可以有一個父領域：`mathematical-education` 底下有 `mathematical-learning` 與 `mathematical-teaching`（規則見 `foundations/cross-domain-principles.md` 第 7 條）。
+19 個公理化領域，完整清單見 [`plugins/che-axiom-systems/domains/INDEX.md`](plugins/che-axiom-systems/domains/INDEX.md)（含各領域的父領域、format / maturity / entry point）。領域可以有一個父領域：`mathematical-education` 底下有 `mathematical-learning` 與 `mathematical-teaching`，有公理的 `academic-writing` 底下有 `mathematical-writing`（規則見 `foundations/cross-domain-principles.md` 第 7 條及其修正）。
 
 ## 核心原則
 

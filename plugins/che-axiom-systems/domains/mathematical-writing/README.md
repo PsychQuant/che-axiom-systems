@@ -9,6 +9,7 @@ exposition).
 
 | Relation | Domain | Difference |
 |----------|--------|------------|
+| Parent domain (cross-domain principle 7, amended 2026-12-08) | `academic-writing` | A mathematical article is a scholarly article: the axioms of `academic-writing` apply here as they stand, and this domain adds only narrower rules for formal mathematical exposition. |
 | Sibling (consume ↔ produce) | `mathematical-learning` | Learning concerns *acquiring* mathematics (cognition, prerequisite structure); this domain concerns *setting it out*. Same primitives (theorem, proof, definition), opposite direction. |
 | Distinct | `note-writing` | Notes are private, for the writer; this domain is formal exposition addressed to peer readers. |
 | Cross-reference (§Cross-Domain Integration) | `logic-and-language` | The `Altitude` primitive (object-level vs meta-level) is the exposition-craft analog of the object-language / metalanguage distinction — related, not identical: here it decides *placement*, there it is a *formal* distinction. |
@@ -23,6 +24,8 @@ exposition).
 | `A4_reading_order_dependence` | Dependence runs backward in reading order | A statement may lean only on what precedes it; a pointer ahead may say where, never use what. |
 | `A5_motivated_by_prefix` | Each element is called for by what precedes it | An article is read in order, not checked item by item: a concrete example, a definition or a result arrives only after the reader holds the question it answers. |
 | `A6_prior_result_attribution` | A result already in the literature is cited, not claimed as new | Before a result is presented as the manuscript's own, the literature is searched for it; a source that has the result, a part of it, a short step to it, or a statement of it without proof is cited at the statement with what it has; the manuscript claims only what goes beyond every source found, and never cites an unproved source in place of a proof. |
+| `A7_symbol_where_first_needed` | A symbol enters where it is first needed | An object is referred to in words until the first formula that uses it; its symbol is introduced in that sentence or the one just before, not earlier. Exceptions (closed): an established symbolic name, a conventions paragraph after the Introduction. |
+| `A8_symbol_by_apposition` | A symbol is introduced by apposition | In running prose the symbol is attached to the noun phrase naming its object, in a sentence that says something about it; a separate "Let x denote …" sentence only in a definition, inside a statement, or to fix several symbols or a symbol with its type or condition. |
 
 ## Theorems
 
