@@ -54,9 +54,12 @@ meta:
     up) and A9 (a work is cited as a whole; a locator only where the reader
     needs it) were added on 2026-12-08 at the author's request; their words
     are quoted in each entry's rationale.
+<<<<<<< HEAD
     A10 (the text states what is needed; it does not ask a question and
     answer it itself) was added on 2026-12-10 at the author's request; his
     words are quoted in the entry's rationale.
+=======
+>>>>>>> origin/main
 
 # Primitive terms — undefined concepts that form the foundation
 primitives:
@@ -1339,6 +1342,7 @@ axioms:
           A quotation with its page; a numbered equation with its number; a
           chapter of a monograph with its number; an unnumbered passage of a
           book with its page. (All examples are constructed for this axiom.)
+<<<<<<< HEAD
 
   - id: "A10_no_self_answered_question"
     name: "The text states what is needed; it does not ask a question and answer it itself"
@@ -1490,3 +1494,5 @@ axioms:
           it; (2) is quoted from the study's materials; (3) is left open,
           and it is in fact written as an indirect question, which is a
           statement. (All examples are constructed for this axiom.)
+=======
+>>>>>>> origin/main
