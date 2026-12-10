@@ -26,6 +26,9 @@ meta:
     the narrower rules of formal mathematical exposition. The word
     "Sibling" above uses the older, informal sense and does not mean a
     sibling under principle 7 (#36).
+    A9 (a section whose subject has been announced opens with its
+    mathematics) was added on 2026-12-10 at the author's request; his words
+    are quoted in the entry's rationale.
 
 # Primitive terms — undefined concepts that form the foundation
 primitives:
@@ -975,6 +978,133 @@ axioms:
           The "Let" sentence is inside the statement (place (2)) and also
           fixes several symbols with a condition (place (3)); X̄ enters by
           apposition. (Both examples are constructed for this axiom.)
+
+  - id: "A9_section_opens_with_setting"
+    name: "A section whose subject has been announced opens with its mathematics"
+    one_liner: "When the road map, the section's title or the preceding text has already said what a section of a mathematical article does, the section opens with its setting, definition or statement. It does not open with sentences that only announce what the section will do or why a model is needed ('To compare the two estimators we first need a model. This section sets out the model.')."
+
+    statement_natural: |
+      A section of a mathematical article opens with its mathematics: the
+      setting ("An examinee answers J items ..."), a definition, an
+      assumption or a statement. It does not open with an announcing
+      sentence when the reader already knows what the section is for.
+
+      An announcing sentence is a sentence at the opening of a section or
+      subsection that gives the reader no mathematical content and no fact
+      about the literature: it says only that the section will supply
+      something ("This section sets out the model"), or that something is
+      needed before the argument can go on ("To compare the two estimators
+      we first need a probability for each outcome").
+
+      The reader already knows what the section is for when one of these
+      three holds. The list is closed (no fourth may be added because it
+      resembles one of these):
+        (1) a road map earlier in the article says what this section does;
+        (2) the section's title names its content ("Model", "The two
+            estimators", "Proof of Theorem 2");
+        (3) the last sentences of the preceding section or subsection lead
+            into it.
+      When one of them holds, the announcing sentence is removed and the
+      section starts at its first sentence with content.
+
+      What this axiom does not remove. Three kinds of opening sentence
+      stay. The list is closed (no fourth may be added because it resembles
+      one of these):
+        (a) a sentence that states something the reader needs and has not
+            been told: a restriction of scope for this section ("Throughout
+            this section the items have a common discrimination"), a
+            convention, or which earlier objects the section uses;
+        (b) a sentence that says how the section is organized when it has
+            three or more parts the reader has to keep apart, or that a
+            result stated here is proved elsewhere;
+        (c) the sentence that A5 of this domain and A2 of `academic-writing`
+            require when none of (1)-(3) holds: the reader has not been
+            told what the section is for, and the opening says it, in one
+            sentence.
+      The duty of A5 (each element is called for by what precedes it) is
+      unchanged. This axiom says that a road map, a title or the preceding
+      text can already discharge it for the opening of a section, and that
+      it is then not discharged a second time.
+
+    statement_formal: |
+      Let S be a section or subsection and o_1, o_2, ... its opening
+      sentences up to the first sentence with mathematical content or a
+      fact about the literature. Announce(o): o has no such content and
+      says only that S will supply something or that something is needed.
+      Known(S): a road map says what S does, or the title of S names its
+      content, or the preceding text leads into S (closed).
+        Axiom:   Known(S) ∧ Announce(o_i) ∧ ¬Kept(o_i)  ⟹  o_i is not written,
+        Kept(o)  ⟺  o states a scope restriction, convention or dependency
+                     not yet given; or o describes the organization of a
+                     section of three or more parts, or where a proof is
+                     (closed).
+        ¬Known(S) ⟹ one sentence that says what S is for is required (A5).
+      Independence: A5 can hold while A9 fails (the need is stated twice,
+      once by the road map and again at the opening). A9 can hold while A5
+      fails elsewhere. `academic-writing` A10 fixes the form of a sentence
+      that raises a need (declarative, not a question); A9 says when, at
+      the opening of a section, no such sentence is written at all.
+
+    rationale: |
+      In a mathematical article the reader comes to a section to find its
+      definitions and statements. A sentence that says the section will
+      give a model, after the road map and the title have said so, delays
+      the model by a sentence and tells the reader nothing. Drafts written
+      to satisfy A5 one position at a time tend to produce such sentences
+      at every opening, because each position is given its own lead-in
+      without regard to what the road map and the titles have already done.
+      This is a convention of the author's for mathematical articles. It
+      was prompted by his question whether articles in the journal he was
+      writing for open their sections in this wordy way or go straight to
+      the mathematics; no sample of that journal was checked before the
+      axiom was written, and the axiom does not claim one.
+      Occasion (2026-12-10), in the author's words:
+        「psychometricka的文章會這麼囉唆這樣講嗎？還是直接引入數學」
+        「你把這個加入數學類型文章的axiom裡面」
+
+    violations:
+      - description: "A model section opens with two announcing sentences although the road map and the title have said what it does"
+        content: |
+          (End of the Introduction.) Section 2 sets out the model and the
+          two estimators.
+          2. Model and estimators
+          To compare the two estimators of the mean, we first need a
+          distribution for the observations. This section sets out the
+          model that gives it. Let X_1, ..., X_n be independent with mean μ
+          and variance σ².
+        explanation: |
+          The road map (1) and the title (2) have both said what Section 2
+          does. The first two sentences of the section have no mathematical
+          content and state no restriction, convention or organization, so
+          neither is kept. (Constructed for this axiom; it is not taken
+          from a manuscript.)
+
+    compliant:
+      - description: "The same section opens with its setting"
+        content: |
+          (End of the Introduction.) Section 2 sets out the model and the
+          two estimators.
+          2. Model and estimators
+          Let X_1, ..., X_n be independent with mean μ and variance σ².
+        explanation: |
+          The road map and the title carry the lead-in; the section starts
+          with its first sentence of content. (Constructed for this axiom.)
+      - description: "Opening sentences that stay"
+        content: |
+          (a) 4. Large-sample results
+              Throughout this section the variance σ² is known.
+          (b) 5. Proofs
+              This section has three parts: the lemmas on moments, the
+              proof of Theorem 1, and the proof of Theorem 2.
+          (c) 3.2 (no road map mentions it; the title is "A second
+              estimator"; the preceding subsection ends with a proof.)
+              The estimator of Section 3.1 has no value when all
+              observations are equal, so a second estimator is needed.
+        explanation: |
+          (a) states a restriction of scope; (b) describes a section of
+          three parts; (c) is the one sentence A5 requires, because nothing
+          before it says what the subsection is for. (All examples are
+          constructed for this axiom.)
 
 theorems:
   - id: "T1_negative_space_is_meta"
