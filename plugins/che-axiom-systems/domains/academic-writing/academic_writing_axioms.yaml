@@ -54,6 +54,9 @@ meta:
     up) and A9 (a work is cited as a whole; a locator only where the reader
     needs it) were added on 2026-12-08 at the author's request; their words
     are quoted in each entry's rationale.
+    A10 (the text states what is needed; it does not ask a question and
+    answer it itself) was added on 2026-12-10 at the author's request; his
+    words are quoted in the entry's rationale.
 
 # Primitive terms — undefined concepts that form the foundation
 primitives:
@@ -1336,3 +1339,154 @@ axioms:
           A quotation with its page; a numbered equation with its number; a
           chapter of a monograph with its number; an unnumbered passage of a
           book with its page. (All examples are constructed for this axiom.)
+
+  - id: "A10_no_self_answered_question"
+    name: "The text states what is needed; it does not ask a question and answer it itself"
+    one_liner: "In the running text of a scholarly article the author does not write a direct question in his own voice and then answer it in the sentences that follow. What the question was there to do (raise the need that the next element meets, as A2 requires) is done by a declarative sentence. Three kinds of question remain: the article's research question, a question quoted from a source or from study materials, and a question the article leaves open."
+
+    statement_natural: |
+      A self-answered question is a direct question (an interrogative
+      sentence, ending in a question mark) that the author writes in his own
+      voice in the running text and that the text itself answers in the
+      sentences that follow it, in the same paragraph or at the opening of
+      the next. Typical uses are to open a paragraph or a section ("What
+      model gives these numbers? The model is ...") and to move from one
+      step to the next ("How large is the error? It is ...").
+
+      The running text of a scholarly article contains no self-answered
+      question. The sentence is rewritten as a statement: it says what is
+      not yet known, what the argument needs next, or what the next passage
+      supplies, and the answer follows as before.
+
+      What this axiom does not remove. A2 requires that the preceding text
+      raise the question an element answers. That duty stands: the need is
+      still stated before the element arrives. This axiom fixes only the
+      form in which it is stated, a declarative sentence and not an
+      interrogative one. Deleting the question and leaving the answer with
+      nothing before it does not satisfy this axiom; it breaks A2.
+
+      Three kinds of direct question are outside the axiom. The list is
+      closed (no fourth may be added because it resembles one of these):
+        (1) The research question of the article, where the article states
+            it. Boundary: it is the question the article as a whole sets out
+            to answer (or one of a small numbered set of them), stated once
+            at the place where the Introduction poses it; a question that
+            only opens a paragraph or a step is not a research question
+            because it is important to that paragraph. A later restatement
+            of the research question is written as a statement ("Section 5
+            returns to the question whether ...").
+        (2) A question quoted from another work or from the study's own
+            materials (an item of a questionnaire, an interview prompt, a
+            question a cited author asked), given as a quotation or
+            attributed to its source. Boundary: the words are the source's;
+            a question the author composes and assigns to "one" or "the
+            reader" is the author's own.
+        (3) A question the article leaves open: one it poses and says it
+            does not answer, as in a statement of limits or of future work.
+            Boundary: no later passage of the article answers it.
+      Indirect questions ("it is not known whether ...", "this section asks
+      how ...") are statements and are not in scope. Titles and headings
+      are not in scope; this axiom is about sentences of the running text.
+
+    statement_formal: |
+      Let s be a sentence of the running text (titles and headings
+      excluded). Q(s): s is a direct question in the author's voice.
+      Ans(s): the text answers s in the sentences that follow it, within
+      the same paragraph or at the opening of the next.
+        SelfAnswered(s)  :=  Q(s) ∧ Ans(s) ∧ ¬Exempt(s),
+        Exempt(s)  ⟺  s is the research question at the place the
+                       Introduction poses it, or s is quoted from or
+                       attributed to a source or the study's materials
+                       (closed; an open question has ¬Ans(s) and so is not
+                       self-answered by definition; exemption (3) names it
+                       so that it is not rewritten by analogy).
+        Axiom:     ¬∃ s: SelfAnswered(s).
+        Remedy:    replace s by a declarative sentence d with Need(d) =
+                   Need(s), where Need is the question or need (A2's Q) that
+                   the following element answers. The element and its
+                   position are unchanged.
+      Independence:
+        A2 can hold while A10 fails: the need is raised, by an interrogative
+        sentence. A10 can hold while A2 fails: no question is asked and the
+        element arrives with nothing before it that calls for it. A4 and A5
+        constrain what is said around the research question; A10 leaves the
+        research question itself alone (exemption 1) and constrains the
+        other questions in the text.
+
+    rationale: |
+      A question the author answers at once tells the reader nothing that
+      its declarative form does not, and it changes the register of the
+      text from a statement of what is known and what is argued to that of
+      a lecture or a dialogue with an imagined listener. It also costs the
+      reader a distinction: when many sentences are questions, the one
+      question the article is about no longer stands out. Stating the need
+      as a sentence ("The comparison requires a model for these
+      probabilities") does the same work of preparing the next element and
+      keeps the text in one register.
+      This is a convention of the author's for scholarly articles, stated
+      as "avoid as far as possible"; it is not a rule quoted from a style
+      manual, and no style manual was checked for it. It is written here as
+      an axiom with a closed list of exemptions so that it can be applied
+      sentence by sentence.
+      Relation to A2: A2 was added so that each element arrives after the
+      question it answers. A draft written to satisfy A2 can print that
+      question literally, as an interrogative sentence before each element
+      (this happened in the manuscript that occasioned the axiom).
+      A10 corrects the form and keeps the order.
+      Occasion (2026-12-10), in the author's words:
+        「在學術寫作裡面盡量避免這種自問自答的句子」
+
+    violations:
+      - description: "A paragraph opens with a question that its next sentence answers"
+        content: |
+          ¶1. The ratio estimator is biased in small samples (Source S,
+          2001).
+          ¶2. How large is this bias in a sample of 20 units? For a
+          population with a coefficient of variation of 0.5, it is about 2%
+          of the total.
+        explanation: |
+          The first sentence of ¶2 is a direct question in the author's
+          voice, and the second sentence answers it. It is not the research
+          question (stipulated: the article asks which of two estimators to
+          use), it is not quoted, and it is not left open. (Constructed for
+          this axiom; it is not taken from a manuscript.)
+      - description: "The question is deleted and nothing replaces it"
+        content: |
+          ¶1. The ratio estimator is biased in small samples (Source S,
+          2001).
+          ¶2. For a population with a coefficient of variation of 0.5, the
+          value is about 2% of the total.
+        explanation: |
+          No self-answered question remains, so A10 holds, but ¶2 now gives
+          a number before the text has said which quantity is wanted and at
+          what sample size. The need the question carried is gone, and A2
+          fails. The remedy of A10 is a replacement, not a deletion.
+          (Constructed for this axiom.)
+
+    compliant:
+      - description: "The need is stated as a sentence, and the same answer follows"
+        content: |
+          ¶1. The ratio estimator is biased in small samples (Source S,
+          2001).
+          ¶2. A user with a sample of 20 units needs the size of this bias,
+          not only its sign. For a population with a coefficient of
+          variation of 0.5, it is about 2% of the total.
+        explanation: |
+          The first sentence of ¶2 says what is needed and for whom; the
+          second gives it. The order required by A2 is kept, and no
+          sentence is a question. (Constructed for this axiom.)
+      - description: "The three kinds of question that remain"
+        content: |
+          (1) Introduction: "This article asks: in samples of 20 units,
+              which of the two estimators has the smaller mean squared
+              error?"
+          (2) Method: Respondents were asked, "How many people live in
+              this household?"
+          (3) Discussion: "Whether the same order holds under unequal
+              sampling probabilities remains open; we do not address it
+              here."
+        explanation: |
+          (1) is the research question at the place the Introduction poses
+          it; (2) is quoted from the study's materials; (3) is left open,
+          and it is in fact written as an indirect question, which is a
+          statement. (All examples are constructed for this axiom.)
