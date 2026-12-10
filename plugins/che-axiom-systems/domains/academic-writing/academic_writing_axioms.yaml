@@ -1652,3 +1652,130 @@ axioms:
           convention stated for the section fixes the owner of "the
           variance", so case (b) holds. Without the convention the last
           sentence would be a violation. (Constructed for this axiom.)
+
+  - id: "A12_forward_pointer_only_when_needed"
+    name: "A pointer to a later section is written only where the present passage needs it"
+    one_liner: "A forward pointer that A1 allows (a roadmap or a promissory note) is still written only in the article's overview, or where deleting it would leave the present passage with an unsupported claim, an unexplained choice or an open case. A note that some later section will do something, which the present passage does not need, is left to that section."
+    statement_natural: |
+      A1 says which forward pointers are permitted at all: a roadmap,
+      which supplies no content, and a promissory note, which states a
+      claim now and places its argument later. This axiom says when a
+      permitted pointer is worth writing.
+
+      A distant forward pointer is a sentence or clause that tells the
+      reader what a later unit will do, show, use or assume ("Section 5
+      reduces the general case to ...", "that section works with ...",
+      "we return to this in Section 7"), where the later unit is neither
+      the unit the sentence stands in nor the one that follows it. (A
+      unit is a section, or a subsection when the section is divided.)
+
+      A distant forward pointer is written in exactly two cases (closed
+      list; a third is not added by analogy):
+
+      (1) Overview. It stands in the overview of the article (the
+          paragraph at the end of the Introduction that says what each
+          section does) or in the opening of a section that says how
+          that section is organized.
+      (2) Needed here. Deleting it would leave the present passage
+          incomplete in one of three ways (closed): (a) a claim stated
+          here would have no support and no indication of where its
+          support is; (b) a choice made here (a restriction, a
+          normalization, an omission) would have no reason given; (c) a
+          case the present passage raises would be left with no
+          indication that it is treated.
+
+      The deletion test. Remove the pointer and read the passage again.
+      If every claim, choice and case in it is still accounted for, the
+      pointer is not written: what the later section does is said by that
+      section, where the reader uses it.
+
+      Importance. The author's phrase is "unless it is important". It is
+      read here as case (2): the pointer is important when the present
+      passage needs it. A later result's being important to the article
+      does not make a reminder of it important at an earlier place; the
+      overview already tells the reader where it is.
+
+      Pointers within the same unit or to the next one are transitions
+      and are outside this axiom. Backward pointers are outside it.
+    statement_formal: |
+      Let p be a forward pointer at position x with target unit U(y),
+      where A1 permits p (Roadmap(p) ∨ Promissory(p)).
+        Distant(p)    ⟺  U(y) ≠ U(x) ∧ U(y) is not the unit after U(x).
+        Overview(p)   ⟺  p stands in the article's overview or in a
+                          section opening that states its organization.
+        Needed(p)     ⟺  with p deleted, the passage at x contains a
+                          claim with no support and no locator for it,
+                          or a choice with no reason, or a raised case
+                          with no indication that it is treated.
+      Axiom:   Distant(p)  ⟹  Overview(p) ∨ Needed(p).
+      Remedy:  delete p, and check that the target unit states the same
+               thing where it uses it; if it does not, add it there.
+    rationale: |
+      A reminder of what a section several sections ahead will do asks
+      the reader to hold something that cannot be used yet. By the time
+      it can be used the reader has either forgotten it or is told again,
+      so the early sentence is read twice or not at all. The overview
+      already gives the map of the article once; pointers scattered
+      through the text repeat pieces of it at places where the reader is
+      following something else.
+      The pointers that remain are the ones that do work where they
+      stand: they tell the reader that a claim made here is supported, or
+      why a choice was made, or that a case just raised is not forgotten.
+      Those are exactly A1's promissory notes; this axiom adds that a
+      roadmap-type pointer outside the overview has no such work to do.
+      The remedy includes a check on the target, because the removed
+      sentence may be the only place where the fact is stated; deleting
+      it without that check loses content.
+      This is a convention of the author's for scholarly articles
+      (2026-12-10: a reminder of something that far ahead is not needed
+      unless it is important). The reading of "far" (not this unit or
+      the next) and of "important" (needed by the present passage) is
+      this axiom's, and no style manual was checked for it.
+      Relation to other axioms. A1 decides whether a forward pointer is
+      permitted; this axiom decides whether a permitted one is written.
+      A6 (technical detail where it is used) is the same rule for
+      content; this axiom is its counterpart for pointers.
+      mathematical-writing A9 (a section opens with its mathematics)
+      removes the announcement of what the present section will do; this
+      axiom removes the announcement of what a distant one will do.
+    violations:
+      - description: "A note in Section 2 of what Section 6 will do, which Section 2 does not use"
+        content: |
+          §2. Each household has a sampling weight w > 0. Section 6 shows
+          that the general case reduces to equal weights, and that
+          section works with equal weights after the reduction.
+          [Sections 3 to 5 use general weights.]
+        explanation: |
+          The second sentence is a distant forward pointer, and it is not
+          in the overview. Delete it: Section 2 still defines the weights,
+          and no claim, choice or case in Section 2 loses its support.
+          Section 6 states the reduction where it uses it. (Constructed
+          for this axiom; it is not taken from a manuscript.)
+      - description: "The pointer is deleted although it was the only statement of the fact"
+        content: |
+          §2 (after revision). Each household has a sampling weight w > 0.
+          §6. With equal weights, the estimator is ...
+        explanation: |
+          The pointer was removed, but Section 6 now uses equal weights
+          without saying that the general case reduces to them. The
+          remedy requires that the target unit state it. (Constructed for
+          this axiom.)
+    compliant:
+      - description: "The later section says it where it is used"
+        content: |
+          §2. Each household has a sampling weight w > 0.
+          §6. Proposition 6.1 reduces the general case to equal weights;
+          the rest of this section takes the weights equal.
+        explanation: |
+          Section 2 carries no pointer, and Section 6 states the
+          reduction at the place where the reader needs it. (Constructed
+          for this axiom.)
+      - description: "A distant pointer that the present passage needs"
+        content: |
+          §2. We restrict attention to samples of at least 20 units;
+          Section 7 shows that below this size the estimator need not
+          exist.
+        explanation: |
+          Without the pointer the restriction would be a choice with no
+          reason given, case (2)(b). The pointer is a promissory note
+          under A1 and is needed here. (Constructed for this axiom.)
