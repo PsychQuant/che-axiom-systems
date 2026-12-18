@@ -17,6 +17,9 @@
 | A7 | Cross-Audience Term Grounding | 混合聽眾就地定義術語；每個 claim 引用正確的原始出處 |
 | A8 | Honest Result Framing | 如實報告 null 結果；框定結果能與不能說明什麼，不誇大 |
 | A9 | Time-Budget Discipline | 講稿寫到 slot 內留 buffer，長度用「量測」（字數／讀秒）決定而非假設 |
+| A10 | Answer Right After the Question | 問題一說完就用一句話給答案，再講方法；講稿裡先問後答是允許的（academic-writing A10 只管論文正文） |
+| A11 | Reason Before Definition | 新的量、指標、限制，先用白話說它成立的理由，再給定義 |
+| A12 | Motivation From the Audience's Practice | 問題先寫成聽眾在自己工作裡遇到的困擾，方法上的缺陷放在後面當原因 |
 
 ## 定理
 
@@ -29,6 +32,7 @@
 ## 與其他 domain 的關係
 
 - **apa7-style**：管「寫作／引用格式」；本域管「報告／投影片交付」。A3（source fidelity）、A7（正確引用）與 apa7 的 citation 紀律互補、不矛盾。
+- **academic-writing**：管論文正文。它的 A10（正文不自問自答）不適用於講稿；本域 A10 明寫講稿可以先問後答。本域 A11 是 academic-writing A2（每個元素由前文引出）在口頭報告的對應。
 - **note-writing / mathematical-writing**：同屬鄭澈的表達類 domain；本域專注口頭發表的即時性（mental load、時間 slot、navigation）。
 
 ## 用法

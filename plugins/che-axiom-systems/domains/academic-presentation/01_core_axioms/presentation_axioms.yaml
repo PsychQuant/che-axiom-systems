@@ -414,6 +414,166 @@ axioms:
         explanation: |
           Length is a measured quantity with margin, not a hope.
 
+  - id: "A10_answer_after_question"
+    name: "Answer Right After the Question"
+    one_liner: "Once the question is stated, give the answer in a sentence before any method; the rest of the talk shows how"
+
+    statement_natural: |
+      Once a talk has stated its question, the speaker gives the answer (the
+      main result, in one sentence) right after it, before any method. The
+      rest of the talk shows how that answer is reached. In a talk, a spoken
+      question followed at once by its answer ("So, can X alone decide Y?
+      Yes: we prove that ...") is allowed and is the recommended form.
+
+      Boundary with academic-writing A10_no_self_answered_question: that
+      axiom governs the running text of a scholarly article, which is read.
+      It does not govern a spoken script, which is heard once and cannot be
+      reread; the script of a talk is in scope here.
+
+    statement_formal: |
+      ∀talk T, Precedes(Question(T), Answer(T))
+      ∧ Adjacent(Question(T), Answer(T))
+      ∧ Precedes(Answer(T), Method(T))
+      where Answer(T) is the main result stated in one sentence.
+
+    rationale: |
+      A listener cannot skip ahead. If the answer arrives only at the
+      conclusion, every slide of method is heard without knowing what it
+      leads to, and the listener has to hold the steps in memory before
+      knowing which of them matter. Hearing the answer first turns each later
+      slide into "this is how we got there".
+      Relation to T1_question_after_hook: T1 fixes where the question stands
+      (right after the opening instance); this axiom fixes where the answer
+      stands (right after the question). The two are independent: a talk can
+      state its question right after the hook and still withhold the answer
+      to the end.
+      Occasion (2026-12-18): the author's own script for a five-minute
+      competition talk asked "is it possible ...?" and answered "Yes, we
+      prove that ..." in the next sentence, on the second slide, where a
+      drafted script had left the answer to the conclusion. Asked whether the
+      features of his script could become axioms, he answered 「都要」.
+
+    violations:
+      - description: "The answer is withheld to the conclusion"
+        content: |
+          Slide 2 asks whether a quantity can be estimated without a tuning
+          constant. Slides 3 to 7 build the estimator step by step. Slide 8,
+          the conclusion, says for the first time that it can.
+        explanation: |
+          The audience follows five slides of method without knowing that
+          they lead to a yes. (Constructed for this axiom.)
+
+    compliant:
+      - description: "Question, then yes, then how"
+        content: |
+          "So, can we estimate this without choosing a tuning constant? Yes:
+          we prove that under one assumption the constant is not needed. The
+          next slides show how."
+        explanation: |
+          The answer stands right after the question; the method that follows
+          is heard as the route to a known destination. (Constructed for this
+          axiom.)
+
+  - id: "A11_reason_before_definition"
+    name: "Reason Before Definition"
+    one_liner: "Say in plain words the fact that makes a new quantity work, then define it"
+
+    statement_natural: |
+      When a talk introduces a new quantity, metric, constraint, or
+      assumption, the speaker first says in plain words the fact that makes
+      it work or makes it needed, and then gives the definition. The
+      definition then arrives as the obvious way to capture that fact.
+
+    statement_formal: |
+      ∀new object o introduced in Script(T),
+        Precedes(Reason(o), Definition(o))
+      where Reason(o) is a plain-language statement of the fact that o
+      captures or the need that o meets.
+
+    rationale: |
+      A definition heard without its reason is a string of symbols that the
+      listener must store and cannot yet evaluate. Said after the reason, the
+      same definition is short and can be checked against the fact just
+      heard. A listener who misses the formal definition still keeps the
+      reason, which is what the rest of the talk relies on.
+      Relation to A7_term_grounding: A7 asks that a term be defined in plain
+      words for a mixed audience; this axiom fixes the order of reason and
+      definition when a new object is introduced. Relation to academic-writing
+      A2_motivated_by_prefix: that axiom asks the same of an article's
+      elements; this one is its counterpart for a spoken script and is stated
+      here because academic-presentation is not a child of academic-writing.
+      Occasion (2026-12-18): the author's script introduced a distance by
+      saying first why two items on one factor behave alike ("Because if the
+      two tests are within the same factor, their correlations with others
+      will be proportional. So we defined d to be ...").
+
+    violations:
+      - description: "Definition first, reason never or later"
+        content: |
+          "We define r as the ratio of the two largest eigenvalues." The next
+          slide moves to the algorithm.
+        explanation: |
+          The listener does not know why this ratio is the thing to look at.
+          (Constructed for this axiom.)
+
+    compliant:
+      - description: "Reason, then the definition it calls for"
+        content: |
+          "When one factor dominates, the first eigenvalue is much larger
+          than the second. So we look at the ratio of the two largest
+          eigenvalues, r."
+        explanation: |
+          The fact comes first; the definition follows from it. (Constructed
+          for this axiom.)
+
+  - id: "A12_motivation_from_practice"
+    name: "Motivation From the Audience's Practice"
+    one_liner: "Introduce the problem as something the audience meets in their own work, not only as a defect of a method"
+
+    statement_natural: |
+      The problem a talk solves is introduced as something the audience
+      meets in their own work: a result that changes from one analysis to the
+      next, a choice that must be made without a rule, a step that takes
+      days. A property of the method (not identified, not consistent) may
+      follow, as the reason behind that experience.
+
+    statement_formal: |
+      ∀talk T, Motivation(T) includes ∃situation e,
+        EncounteredInPractice(e, Audience(T)) ∧ CausedBy(e, Problem(T))
+      ∧ Precedes(e, MethodProperty(Problem(T)))
+
+    rationale: |
+      An audience recognises a problem it has had before faster than one
+      stated in the vocabulary of the method. Stated as their own experience,
+      the problem also tells them why the answer matters to them, and the
+      technical property, when it follows, explains what they have already
+      seen.
+      Relation to A1_example_first: A1 asks for a concrete instance at the
+      opening; this axiom asks that the problem be framed in the audience's
+      own practice. An opening can satisfy A1 with an instance that no one in
+      the room has met.
+      Occasion (2026-12-18): the author's script stated the problem as
+      "analysts usually cannot have consistent results of factor membership",
+      listing the choices that cause it, before any property of the method.
+
+    violations:
+      - description: "Only the method's defect"
+        content: |
+          "Existing estimators are not identified under these conditions."
+        explanation: |
+          True, but the audience has to translate it into what goes wrong
+          for them. (Constructed for this axiom.)
+
+    compliant:
+      - description: "The audience's experience, then the reason"
+        content: |
+          "Run the same data with two common settings and you often get two
+          different answers. The reason is that the model is not identified
+          under these conditions."
+        explanation: |
+          The problem is first something the listener has seen; the property
+          of the method explains it. (Constructed for this axiom.)
+
 theorems:
   - id: "T1_question_after_hook"
     name: "Question Follows the Hook"

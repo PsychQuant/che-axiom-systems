@@ -8,7 +8,7 @@
 #   keywords — 該域涵蓋的話題訊號，供對話自動觸發時的 domain 匹配
 - domain: academic-presentation
   aliases: [學術報告, conference talk, oral presentation, 投影片, slides, 簡報]
-  keywords: [投影片, slide deck, beamer, 講稿, talk script, 會議報告, conference presentation, example-first 開場, mental load, outline, 去AI感, source of truth, 時間 slot, 讀秒]
+  keywords: [投影片, slide deck, beamer, 講稿, talk script, 會議報告, conference presentation, example-first 開場, mental load, outline, 去AI感, source of truth, 時間 slot, 讀秒, 先問後答, 答案先講, 先講理由再定義, 動機, 聽眾的困擾]
 - domain: academic-project
   aliases: [學術專案, 研究專案管理, 專案管理, academic project, research project, project management]
   keywords: [references 資料夾, references folder, 參考文獻資料夾, 全文, full text, 文獻正本, 匯出副本,
